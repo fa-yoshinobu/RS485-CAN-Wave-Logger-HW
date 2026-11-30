@@ -1,0 +1,25 @@
+side,pad,pad_net,track_uuid,track_net,gap_mm,same_net
+F,C18.2,GND,a56f49d7-ab3f-419b-9264-489c4f83dc4a,GND,0.123042,True
+F,U1.F24,ADC6_P2A,86798765-e1ff-43c0-81d2-09f794f2a3b8,ADC6_P2A,0.123165,True
+F,U1.F43,/WEACT_VDD33,cbe7db1c-05c5-404e-ac4f-077ee01dd74d,/WEACT_VDD33,0.126467,True
+F,J1.5,GND,fc1aaa32-03f3-43f7-9cdf-32fb00af1958,GND,0.022453,True
+F,TP6.1,/2  Bus Inputs and Waveform/MID_1V65,37d9a751-fb70-4847-bf1e-a91f8bfac408,/2  Bus Inputs and Waveform/MID_1V65,0.051759,True
+B,U7.1,/2  Bus Inputs and Waveform/OUT2,f5454c56-6fa3-4760-89aa-8f200a656579,/2  Bus Inputs and Waveform/OUT2,0.050856,True
+B,U1.F40,/SD_DAT0,68a2aabd-da72-4e3c-8b0c-a65bb83d6d8e,/SD_DAT0,0.055756,True
+B,R43.1,Net-(D8-K),67121706-a916-4e9e-b01f-656fa321621c,Net-(D8-K),0.091769,True
+B,C28.1,/3  Power and CAN/CAN_5V,489b6906-8f1c-432b-9e09-b3d0814a75f6,/3  Power and CAN/CAN_5V,0.015771,True
+B,R14.2,GND,cb697df9-2699-46f1-8363-7fd614404ee5,GND,0.002459,True
+B,R45.2,CAN_TX,9d50de8b-f243-4ee2-ad71-0f95927fdf9e,CAN_TX,0.125856,True
+B,R26.1,3V3,005672c1-8643-4c7a-ab27-fdb18acf09b8,3V3,0.029169,True
+B,C12.2,GND,b93b821e-e17c-4f07-bc60-49bbe9cb8e06,GND,0.021981,True
+B,R67.2,/SD_DAT0,42cd9316-28c8-4ea2-b56c-2b8cf80aee58,/SD_DAT0,0.056387,True
+B,R67.2,/SD_DAT0,78acfbdb-2a98-481c-a9f1-403b3f1667df,/SD_DAT0,0.126735,True
+B,R37.1,DE1,c9bb4ea8-129d-45c2-848d-4a8cadb1e45b,DE1,0.109656,True
+B,C5.2,GND,c093445f-0dab-4cba-9a5a-06537a09639d,GND,0.101139,True
+B,Q2.2,GND,878e0ea9-0263-4eec-b92b-b0642c4f3dcd,GND,0.053056,True
+B,R38.1,DE2,785bf145-3c50-416f-8037-71faaedac3e2,DE2,0.046756,True
+B,R5.1,/2  Bus Inputs and Waveform/MID_1V65,15e520d6-94f6-4b12-8306-28368093a719,/2  Bus Inputs and Waveform/MID_1V65,0.079056,True
+B,R5.1,/2  Bus Inputs and Waveform/MID_1V65,b7c65e3b-ee17-4be7-961b-a6199915329f,/2  Bus Inputs and Waveform/MID_1V65,0.0782,True
+B,R5.1,/2  Bus Inputs and Waveform/MID_1V65,ab119473-ecd8-471b-a5c4-d82d65b1fc83,/2  Bus Inputs and Waveform/MID_1V65,0.079056,True
+B,R3.1,/2  Bus Inputs and Waveform/CH2+,6c3fe6ad-e417-44f6-8a5d-c31058c8fe73,/2  Bus Inputs and Waveform/CH2+,0.084624,True
+B,C4.1,3V3,ba6f14c1-1d93-4a1f-b654-bf8bf819b714,3V3,0.099856,True

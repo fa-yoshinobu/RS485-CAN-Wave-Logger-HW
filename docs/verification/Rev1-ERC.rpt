@@ -1,4 +1,4 @@
-ERC report (2026-11-25T16:07:32, Encoding UTF8)
+ERC report (2026-11-30T12:42:52, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
@@ -253,10 +253,10 @@ Report includes: Errors, Warnings
     @(336.00 mm, 52.00 mm): Symbol R49 Pin 1 [Passive, Line]
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(336.00 mm, 52.00 mm): Horizontal Wire, length 4.00 mm
+    @(336.00 mm, 52.00 mm): Horizontal Wire, length 18.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(336.00 mm, 60.00 mm): Horizontal Wire, length 4.00 mm
+    @(336.00 mm, 60.00 mm): Horizontal Wire, length 18.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(336.00 mm, 60.00 mm): Symbol R50 Pin 1 [Passive, Line]
@@ -470,6 +470,9 @@ Report includes: Errors, Warnings
 [lib_symbol_issues]: 現在の構成にはシンボル ライブラリ 'Draft' が含まれていません
     ; warning
     @(54.00 mm, 139.00 mm): Symbol D2 [SM712]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(54.00 mm, 209.00 mm): Horizontal Wire, length 15.00 mm
 [lib_symbol_issues]: 現在の構成にはシンボル ライブラリ 'Draft' が含まれていません
     ; warning
     @(55.00 mm, 51.00 mm): Symbol J1 [J1]
@@ -490,19 +493,7 @@ Report includes: Errors, Warnings
     @(55.00 mm, 206.00 mm): Vertical Wire, length 8.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(57.00 mm, 205.00 mm): Vertical Wire, length 34.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(57.00 mm, 239.00 mm): Horizontal Wire, length 4.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(64.00 mm, 209.00 mm): Horizontal Wire, length 5.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(64.00 mm, 221.00 mm): Vertical Wire, length 12.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(69.00 mm, 205.00 mm): Horizontal Wire, length 12.00 mm
+    @(69.00 mm, 205.00 mm): Horizontal Wire, length 9.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(73.00 mm, 95.00 mm): Horizontal Wire, length 9.00 mm
@@ -529,7 +520,7 @@ Report includes: Errors, Warnings
     @(82.00 mm, 178.00 mm): Horizontal Wire, length 3.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(84.08 mm, 43.38 mm): Symbol J1 Pin 1 [P1+, Passive, Line]
+    @(84.08 mm, 43.38 mm): Symbol J1 Pin 1 [CH1+, Passive, Line]
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(84.08 mm, 43.38 mm): Horizontal Wire, length 14.00 mm
@@ -569,12 +560,6 @@ Report includes: Errors, Warnings
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(97.00 mm, 195.00 mm): Horizontal Wire, length 6.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(99.00 mm, 207.00 mm): Vertical Wire, length 14.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(99.00 mm, 221.00 mm): Horizontal Wire, length 35.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(103.00 mm, 195.00 mm): Symbol R19 Pin 1 [Passive, Line]
@@ -805,6 +790,9 @@ Report includes: Errors, Warnings
     @(186.00 mm, 206.00 mm): Horizontal Wire, length 3.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
+    @(188.00 mm, 209.00 mm): Horizontal Wire, length 15.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
     @(189.00 mm, 178.00 mm): Horizontal Wire, length 19.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
@@ -827,12 +815,6 @@ Report includes: Errors, Warnings
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(192.00 mm, 205.00 mm): Horizontal Wire, length 11.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(198.00 mm, 209.00 mm): Horizontal Wire, length 5.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(198.00 mm, 221.00 mm): Vertical Wire, length 12.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(198.00 mm, 242.00 mm): Vertical Wire, length 2.00 mm
@@ -968,12 +950,6 @@ Report includes: Errors, Warnings
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(231.00 mm, 195.00 mm): Horizontal Wire, length 6.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(233.00 mm, 207.00 mm): Vertical Wire, length 14.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(233.00 mm, 221.00 mm): Horizontal Wire, length 35.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(234.00 mm, 58.00 mm): Symbol R15 Pin 1 [1, Passive, Line]
@@ -1495,6 +1471,15 @@ Report includes: Errors, Warnings
     @(114.00 mm, 71.00 mm): Symbol D3 [SS34]
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
+    @(114.00 mm, 241.00 mm): Symbol C32 Pin 1 [1, Passive, Line]
+[lib_symbol_issues]: 現在の構成にはシンボル ライブラリ 'Draft' が含まれていません
+    ; warning
+    @(114.00 mm, 246.00 mm): Symbol C32 [Cin]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(114.00 mm, 251.00 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
     @(119.00 mm, 150.00 mm): Horizontal Wire, length 16.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
@@ -1585,9 +1570,6 @@ Report includes: Errors, Warnings
     @(190.00 mm, 81.00 mm): Vertical Wire, length 5.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(198.00 mm, 206.46 mm): Vertical Wire, length 16.92 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
     @(198.00 mm, 223.38 mm): Vertical Wire, length 4.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
@@ -1603,34 +1585,22 @@ Report includes: Errors, Warnings
     @(198.00 mm, 237.38 mm): Vertical Wire, length 4.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(198.00 mm, 241.38 mm): Vertical Wire, length 2.32 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(198.00 mm, 243.70 mm): Horizontal Wire, length 26.92 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
     @(204.08 mm, 124.00 mm): Horizontal Wire, length 8.92 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(208.00 mm, 71.00 mm): Horizontal Wire, length 19.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(208.00 mm, 206.46 mm): Vertical Wire, length 4.00 mm
+    @(208.00 mm, 198.46 mm): Vertical Wire, length 4.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(208.00 mm, 206.46 mm): Horizontal Wire, length 10.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(208.00 mm, 210.46 mm): Symbol R45 Pin 1 [1, Passive, Line]
+    @(208.00 mm, 202.46 mm): Symbol R45 Pin 1 [1, Passive, Line]
 [lib_symbol_issues]: 現在の構成にはシンボル ライブラリ 'Draft' が含まれていません
     ; warning
-    @(208.00 mm, 217.46 mm): Symbol R45 [RV]
+    @(208.00 mm, 209.46 mm): Symbol R45 [RV]
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
-    @(208.00 mm, 224.46 mm): Vertical Wire, length 4.00 mm
-[endpoint_off_grid]: Symbol pin or wire end off connection grid
-    ; warning
-    @(208.00 mm, 228.46 mm): Horizontal Wire, length 12.92 mm
+    @(208.00 mm, 216.46 mm): Vertical Wire, length 3.00 mm
 [endpoint_off_grid]: Symbol pin or wire end off connection grid
     ; warning
     @(213.00 mm, 124.00 mm): Horizontal Wire, length 5.08 mm
@@ -1861,7 +1831,7 @@ Report includes: Errors, Warnings
 
 ***** Sheet /3  Power and CAN/
 
- ** ERC messages: 618  Errors 0  Warnings 618
+ ** ERC messages: 608  Errors 0  Warnings 608
 
  ** Ignored checks:
     - Global label only appears once in the schematic

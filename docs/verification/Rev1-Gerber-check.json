@@ -1,0 +1,77 @@
+{
+  "title": "Fab files vs board nets: RS422-485-Wave-Logger-Gerber.zip",
+  "findings": [
+    {
+      "check": "copper layers",
+      "status": "PASS",
+      "message": "found F.Cu, B.Cu",
+      "data": {}
+    },
+    {
+      "check": "drill files",
+      "status": "PASS",
+      "message": "424 plated, 8 unplated holes",
+      "data": {}
+    },
+    {
+      "check": "shorts",
+      "status": "PASS",
+      "message": "0 conductors join two nets",
+      "data": {
+        "items": []
+      }
+    },
+    {
+      "check": "opens",
+      "status": "PASS",
+      "message": "0 nets in more than one piece",
+      "data": {
+        "items": []
+      }
+    },
+    {
+      "check": "pads on copper",
+      "status": "PASS",
+      "message": "369 pads sit on copper",
+      "data": {}
+    },
+    {
+      "check": "copper with no pad",
+      "status": "WARN",
+      "message": "14 pieces (stitching vias, logos, islands); over 1 mm2: [(4.527, ['B.Cu', 'F.Cu'], (9.75, 25.43)), (4.527, ['B.Cu', 'F.Cu'], (7.21, 22.89)), (4.527, ['B.Cu', 'F.Cu'], (9.75, 22.89)), (4.527, ['B.Cu', 'F.Cu'], (12.29, 22.89)), (4.527, ['B.Cu', 'F.Cu'], (14.83, 22.89))]",
+      "data": {}
+    },
+    {
+      "check": "copper spacing",
+      "status": "PASS",
+      "message": "least gap between different conductors 0.201 mm (limit 0.1)",
+      "data": {
+        "min_gap": 0.201
+      }
+    },
+    {
+      "check": "hole to copper",
+      "status": "PASS",
+      "message": "no plated holes near other copper",
+      "data": {
+        "under": []
+      }
+    },
+    {
+      "check": "copper to edge",
+      "status": "PASS",
+      "message": "nothing near the edge",
+      "data": {}
+    }
+  ],
+  "sources": [
+    "copper rebuilt from the Gerber and drill files (gerbonara, shapely)",
+    "JLCPCB PCB capabilities, read 2026-11-19 (jlcpcb.com/capabilities/pcb-capabilities)"
+  ],
+  "data": {
+    "conductors": 109,
+    "nets": 87,
+    "pads": 369
+  },
+  "result": "WARN"
+}
