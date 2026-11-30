@@ -40,8 +40,6 @@ JLCPCBの `Component Placements` で裏面を表示し、C19627026（BAT54X）�
 
 ## 発注条件
 
-JLCPCBの見積・発注では表面処理を有鉛HASL（HASL with lead）、配送をOCSに指定する。有鉛HASLで選択できない実装サービスがある場合は、有鉛HASLの条件で選べるサービスを確認する。
+Rev.1の表面処理は有鉛HASL（HASL with lead）。
 
 基板5枚のうち2枚に裏面Economic実装。位置決め穴はJLCPCB追加。
-
-2026年11月29日の見積画面では、Gerberの認識が完了してから先に有鉛HASLを選び、次にPCB Assemblyを有効にすると、裏面Economicを選択できた。OSPの状態で先にPCB Assemblyを有効にした場合はStandardが選ばれ、その後に有鉛HASLを指定してもEconomicが無効のままになることがあった。[有鉛HASL・裏面Economicの保存見積](https://cart.jlcpcb.com/smt-order/?pcbFileNo=fb4687936f3e4ed2800dddbeab13fcc9)
