@@ -25,13 +25,13 @@
 
 根拠： [シルク・穴の全数照合CSV](JLCDFM-2026-11-30-silk-hole-audit.csv)、[レジスト照合CSV](JLCDFM-2026-11-30-mask-audit.csv)、[PTH―SMD近接CSV](JLCDFM-2026-11-30-pth-smd-audit.csv)、[同ネットランド―配線CSV](JLCDFM-2026-11-30-pad-track-audit.csv)。ローカル形状はKiCadポリゴンおよびGerber/Excellonを幾何演算して照合（円弧近似約0.001 mm、マスク比較の許容0.002 mm）。加工条件は[JLCPCB公式能力表](https://jlcpcb.com/capabilities/pcb-capabilities)を2026-11-30に参照。
 
-H1―J1の機構公差、WeActソケット付近の手はんだ作業性、スイッチ窓の操作性は試作品で確認する。[現行の発注判定](../Review.md)活線挿入と実カード動作は引き続き未検証。JLCの製造承認を取得した意味ではない。発注・支払い・コミットはしていない。
+H1―J1の機構公差、WeActソケット付近の手はんだ作業性、スイッチ窓の操作性は試作品で確認する。活線挿入と実カード動作は引き続き未検証。[試作発注記録](../Review.md)
 
 ## 2026-11-30 追加DFM修正前のGerber・PCBA配置確認（履歴）
 
 - 現行基板をベタ再充填・回路図照合付きで検査し、DRC違反0、未配線0、不一致0。Gerberを再出力した。ZIPは11ファイル、SHA-256 `ca991447596841d1e0fdfb4bae79c88d4f286acb75dae53fe3765b3e98c3c704`。直前の修正版と全8プロット層・PTH/NPTHの加工形状が一致（生成日時を除外）。
 - 内蔵ブラウザからこのZIPと工場BOM/CPLをアップロードし、PCB DFMとSMT DFMを実行した。100×100 mm・2層、裏面23品種74部品。全23品種が照合済み。[今回のPCB・SMT解析PDF](JLCDFM-2026-11-30.pdf)（サイト出力の縦長1ページ、画像と最終SMT行まで確認済み）。
-- [JLCDFM結果](https://jlcdfm.com/viewer?pcbUploadFileId=650147935947370497)・[PCBA配置プレビュー](https://cart.jlcpcb.com/smt-order/?pcbFileNo=67c0a7c1659642c4ab3b576b420c53c1)。プレビューの条件はEconomic、裏面、2枚。発注・支払い・コミットはしていない。
+- [JLCDFM結果](https://jlcdfm.com/viewer?pcbUploadFileId=650147935947370497)・[PCBA配置プレビュー](https://cart.jlcpcb.com/smt-order/?pcbFileNo=67c0a7c1659642c4ab3b576b420c53c1)。プレビューの条件はEconomic、裏面、2枚。
 - SMT DFMは全18項目でDanger 0・Warning 0。部品間隔の表示は0.85 mm、Good 50件。これは工場実装74部品の検査であり、手はんだ部品PS2・C32・SW1・SW2などの実物干渉は対象外。
 - PCBAプレビューで全体配置を確認し、極性部品を拡大してランドとの重なりを照合した。端子台が上の裏面表示で、D1/D2の単独端子は右、D3のKは下、D5のKは右、D6のKは左、D7のKは下、D8のKは右。Q1/Q2の1番ピンは左下、U2の1番は右下、U3の1番は左下、U5の大きいタブは左。CPLの座標・回転を追加修正する必要は見つからなかった。
 

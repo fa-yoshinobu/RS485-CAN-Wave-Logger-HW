@@ -2,7 +2,7 @@
 
 [README](../README.md)・[基板の設計と寸法](Design.md)・[製造性検証](verification/Rev1-DFM.md)
 
-2026-11-30時点で未発注。
+Rev.1は2026-11-30に[試作発注済み](Review.md)。
 
 ## 手はんだ部品の手配
 
