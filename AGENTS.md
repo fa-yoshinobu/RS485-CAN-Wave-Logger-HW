@@ -39,4 +39,5 @@ scripts/           出力・検査スクリプト
 - 出力：`scripts/export_fabrication.py`（KiCad付属のPythonで実行。ERCエラー・DRC違反があれば出力しない。BOM・CPLは手で管理し、スクリプトが基板と照合する）
 - 再出力したら、入稿ZIP・BOM・CPLのSHA-256を文書に記録し、変更した層だけが変わったことを前の出力と比べて確認する。シルクを変えたらJLCDFMで再確認する。
 - 基板画像はリポジトリのルートで `python scripts/render_images.py` を実行して再生成する。KiCad 10とChromeを使用し、層順・ミラー・寸法はスクリプト内で指定する。共通3Dモデルは既定で隣の `PCB_Rule` を参照する。
+- ブラウザー用3Dビューア（`enclosure/viewer/index.html`）のモデルは、`python scripts/build_viewer_models.py` で再生成する。STEPの変換には `cadquery-ocp`、基板の変換にはKiCad 10の `kicad-cli` を使う。共通3Dモデルは既定で隣の `PCB_Rule` を参照する。
 - 手はんだ実装図は `python -m pip install reportlab` の後、`python scripts/render_hand_solder.py` で再生成する。現行PCBと手はんだBOMを参照し、KiCad 10付属PythonとChromeで基板図を出力する。

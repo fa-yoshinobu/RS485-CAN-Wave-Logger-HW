@@ -1,0 +1,309 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ケース 3Dビューア</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<style>
+  /* Layout: tool bar of devices on top, 3D stage left, parts panel right (stacks below on phones). */
+  :root {
+    --bg: #eef2f4; --panel: #ffffff; --ink: #14263a; --muted: #5d6f80; --line: #d5dde3;
+    --accent: #135c6f; --accent-ink: #ffffff; --stage: #e3e9ed; --stage-2: #f7f9fa; --pick: #f2a900;
+    --sans: "IBM Plex Sans JP", "Yu Gothic UI", "Hiragino Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0f1820; --panel: #16222c; --ink: #e2eaf0; --muted: #8fa2b2; --line: #2a3a47;
+    --accent: #4fb3c8; --accent-ink: #0b1a22; --stage: #18242e; --stage-2: #22313d; --pick: #ffc233; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #0f1820; --panel: #16222c; --ink: #e2eaf0; --muted: #8fa2b2; --line: #2a3a47;
+    --accent: #4fb3c8; --accent-ink: #0b1a22; --stage: #18242e; --stage-2: #22313d; --pick: #ffc233; color-scheme: dark }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+         padding-block: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  h1 { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+  .devices { display: flex; flex-wrap: wrap; gap: 6px; }
+  .devices button { font: inherit; font-weight: 500; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+                    padding: 7px 14px; border-radius: 6px; cursor: pointer; }
+  .devices button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .devices button:focus-visible, .views button:focus-visible, label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; }
+  .stage { position: relative; min-height: 360px; border-radius: 8px; overflow: hidden;
+           background: radial-gradient(ellipse at 50% 35%, var(--stage-2), var(--stage)); border: 1px solid var(--line); }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .status { position: absolute; inset: auto 12px 12px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
+            pointer-events: none; }
+  .chip { pointer-events: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px;
+          font-size: 12.5px; max-width: 100%; overflow-wrap: anywhere; }
+  .chip b { font-family: var(--mono); font-weight: 500; }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); color: var(--muted); }
+  .views { position: absolute; top: 12px; right: 12px; display: flex; gap: 4px; }
+  .views button { font: 500 12px var(--sans); border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+                  padding: 5px 9px; border-radius: 5px; cursor: pointer; }
+  aside { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow: auto;
+          display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  aside h2 { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .meta { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 0; }
+  .controls { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .row input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .tree { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .tree label { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 4px; cursor: pointer; }
+  .tree label:hover { background: var(--stage); }
+  .tree .count { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tree .sub { padding-left: 22px; }
+  input[type="checkbox"] { accent-color: var(--accent); }
+  .hint { font-size: 12px; color: var(--muted); margin: 0; }
+  @media (max-width: 820px) {
+    main { grid-template-columns: 1fr; grid-template-rows: minmax(360px, 62vh) auto; }
+    html, body { height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header>
+  <h1>ケース 3Dビューア</h1>
+  <nav class="devices" id="devices" aria-label="機種"></nav>
+</header>
+<main>
+  <section class="stage" id="stage" aria-label="3Dビュー">
+    <div class="views" role="group" aria-label="視点">
+      <button type="button" data-view="iso">斜め</button>
+      <button type="button" data-view="front">正面</button>
+      <button type="button" data-view="top">上</button>
+      <button type="button" data-view="back">背面</button>
+    </div>
+    <div class="loading" id="loading">読み込み中…</div>
+    <div class="status"><div class="chip" id="picked">部品をクリックすると名前を表示します</div></div>
+  </section>
+  <aside>
+    <div>
+      <h2>機種</h2>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="controls">
+      <h2>表示</h2>
+      <label class="row" for="xray"><input type="checkbox" id="xray"> ケースを半透明にする</label>
+      <div class="row"><label for="explode" id="explodeLabel">ふたを開く</label><input type="range" id="explode" min="0" max="1" step="0.01" value="0"></div>
+    </div>
+    <div>
+      <h2>部品</h2>
+      <ul class="tree" id="tree"></ul>
+    </div>
+    <p class="hint">ドラッグで回転、右ドラッグで移動、ホイールで拡大縮小。</p>
+  </aside>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+// Models are in metres, Y up (converted from the HW repos' assembly STEP / KiCad PCB).
+const DEVICES = [
+  { id: "rs485", name: "RS-485/CAN Wave Logger",
+    // The assembly STEP has no colours, so its PCBA is replaced by the KiCad export placed at the same spot.
+    files: [{ url: "models/rs485.js" }, { url: "models/rs485-pcba.js", name: "PCBA (KiCad)", offset: [0, 0.00659, -0.1] }],
+    case: ["Lid", "Tray"], lift: { Lid: [0, 0.045, 0] }, liftLabel: "ふたを開く",
+    paint: { "J1 mated plug": 0x2f8f4e, "J6 mated plug": 0x2f8f4e },
+    meta: "3Dプリントケース・端子台プラグと実装基板 Rev1。基板はKiCadから、ケースは組立STEPから変換。" },
+];
+// Case parts: mid slate grey (lid a shade lighter) with dark outlines, so they read on the light stage.
+const CASE_COLOR = 0x6f7d89, LID_COLOR = 0x8d9aa5;
+const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x1d2a35, transparent: true, opacity: 0.55 });
+
+const stage = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(1, 2, 1.5); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.001, 10);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+const loader = new THREE.GLTFLoader();
+const cache = {};
+let current = null, pickedMesh = null, pickedMaterial = null;
+
+function resize() {
+  const { width, height } = stage.getBoundingClientRect();
+  renderer.setSize(width, height, false);
+  camera.aspect = width / Math.max(1, height); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+
+// Each model is a gzip-compressed GLB stored as base64 in a script that sets VIEWER_MODELS[name],
+// so the page also works when opened straight from disk (file:// blocks fetch).
+window.VIEWER_MODELS = {};
+const loadScript = src => new Promise((resolve, reject) => {
+  const s = document.createElement("script");
+  s.src = src; s.onload = resolve; s.onerror = () => reject(new Error(`${src} not found`));
+  document.head.append(s);
+});
+async function loadFile(file) {
+  await loadScript(file.url);
+  const key = file.url.split("/").pop().replace(/\.js$/, "");
+  const binary = atob(VIEWER_MODELS[key]), bytes = new Uint8Array(binary.length);
+  delete VIEWER_MODELS[key];
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  const glb = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  // GLTFLoader replaces spaces in node names; put the original part names back.
+  const restore = scene => { scene.traverse(o => { if (o.userData.name) o.name = o.userData.name; }); return scene; };
+  return new Promise((resolve, reject) => loader.parse(glb, "", gltf => resolve(restore(gltf.scene)), reject));
+}
+
+// Groups named like "=>[0:1:1:296]" are unnamed STEP assemblies; list their children instead.
+const unnamed = n => !n.name || /^=>|^\d+$/.test(n.name);
+function listable(node) {
+  return node.children.flatMap(c => unnamed(c) && c.children.length ? listable(c) : unnamed(c) ? [] : [c]);
+}
+const countParts = node => node.children.filter(c => !unnamed(c)).length;
+
+async function build(device) {
+  const root = new THREE.Group();
+  const parts = await Promise.all(device.files.map(f => loadFile(f).then(obj => {
+    if (f.name) { const g = new THREE.Group(); g.name = f.name; g.userData.part = true; g.add(obj); obj = g; }
+    if (f.offset) obj.position.fromArray(f.offset);
+    return obj;
+  })));
+  parts.forEach(p => root.add(p));
+  const caseMaterials = [], edgeTargets = [];
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    let a = o, owner = null;
+    while (a) { if (device.case.includes(a.name)) owner = a.name; if (device.paint?.[a.name]) o.userData.paint = device.paint[a.name]; a = a.parent; }
+    if (owner) {
+      o.material = new THREE.MeshStandardMaterial({ color: owner === "Lid" ? LID_COLOR : CASE_COLOR, roughness: 0.7, metalness: 0,
+                                                   envMapIntensity: 0.3, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+      caseMaterials.push(o.material);
+      edgeTargets.push(o);
+    } else if (o.userData.paint) {
+      o.material = new THREE.MeshStandardMaterial({ color: o.userData.paint, roughness: 0.6 });
+    }
+  });
+  for (const o of edgeTargets) o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), edgeMaterial));
+  // Lid / upper board lift targets.
+  const lifts = [];
+  root.traverse(o => { if (device.lift[o.name]) lifts.push({ node: o, base: o.position.clone(), by: new THREE.Vector3(...device.lift[o.name]) }); });
+  const box = new THREE.Box3().setFromObject(root);
+  const center = box.getCenter(new THREE.Vector3());
+  root.position.sub(center);
+  return { device, root, caseMaterials, lifts, size: box.getSize(new THREE.Vector3()).length() };
+}
+
+function setView(name) {
+  if (!current) return;
+  const d = current.size * 1.7;
+  const dirs = { iso: [0.9, 0.75, 1], front: [0, 0.15, 1], top: [0, 1, 0.0001], back: [0, 0.2, -1] };
+  camera.position.copy(new THREE.Vector3(...dirs[name]).normalize().multiplyScalar(d));
+  controls.target.set(0, 0, 0); controls.update();
+}
+
+function renderTree(model) {
+  const tree = document.getElementById("tree");
+  tree.replaceChildren();
+  // Each loaded file is a glTF scene holding one named assembly root: list that root's parts.
+  const top = model.root.children.flatMap(file => file.userData.part ? [file] :
+    file.children.flatMap(assembly => assembly.children.length ? listable(assembly) : []));
+  for (const node of top) {
+    const li = document.createElement("li");
+    const id = "part-" + node.uuid;
+    const n = countParts(node);
+    li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}" checked><span></span>${n > 3 ? `<span class="count">${n}部品</span>` : ""}</label>`;
+    li.querySelector("span").textContent = node.name;
+    li.querySelector("input").addEventListener("change", e => { node.visible = e.target.checked; });
+    tree.append(li);
+  }
+}
+
+function applyControls() {
+  if (!current) return;
+  const xray = document.getElementById("xray").checked;
+  for (const m of current.caseMaterials) { m.transparent = xray; m.opacity = xray ? 0.22 : 1; m.depthWrite = !xray; m.needsUpdate = true; }
+  const t = +document.getElementById("explode").value;
+  for (const l of current.lifts) l.node.position.copy(l.base).addScaledVector(l.by, t);
+}
+
+async function show(id) {
+  const device = DEVICES.find(d => d.id === id) || DEVICES[0];
+  for (const b of document.querySelectorAll("#devices button")) b.setAttribute("aria-pressed", String(b.dataset.id === device.id));
+  document.getElementById("meta").textContent = `${device.name}：${device.meta}`;
+  document.getElementById("explodeLabel").textContent = device.liftLabel;
+  document.getElementById("explode").value = 0;
+  clearPick();
+  if (current) scene.remove(current.root);
+  current = null;
+  const loading = document.getElementById("loading");
+  loading.hidden = false; loading.textContent = "読み込み中…";
+  try {
+    const model = cache[device.id] ||= await build(device);
+    if (DEVICES.find(d => d.id === (location.hash.slice(1) || DEVICES[0].id)) !== device) return;
+    current = model;
+    scene.add(model.root);
+    renderTree(model);
+    applyControls();
+    setView("iso");
+    loading.hidden = true;
+  } catch (e) {
+    delete cache[device.id];
+    loading.textContent = `モデルを読み込めませんでした（${e.message}）。`;
+  }
+}
+
+function clearPick() {
+  if (pickedMesh) pickedMesh.material = pickedMaterial;
+  pickedMesh = pickedMaterial = null;
+  document.getElementById("picked").textContent = "部品をクリックすると名前を表示します";
+}
+
+// Click (not drag) picks the nearest visible part and shows its assembly path.
+let downAt = null;
+renderer.domElement.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!current || !downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  const ray = new THREE.Raycaster();
+  ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: -(e.clientY - r.top) / r.height * 2 + 1 }, camera);
+  const xray = document.getElementById("xray").checked;
+  const hit = ray.intersectObject(current.root, true).find(h => {
+    if (!h.object.isMesh) return false;
+    for (let a = h.object; a; a = a.parent) if (!a.visible) return false;
+    return !(xray && current.caseMaterials.includes(h.object.material));
+  });
+  clearPick();
+  if (!hit) return;
+  const path = [];
+  for (let a = hit.object; a && a !== current.root; a = a.parent) if (!unnamed(a) && !path.includes(a.name)) path.unshift(a.name);
+  pickedMesh = hit.object; pickedMaterial = hit.object.material;
+  const glow = pickedMaterial.clone();
+  glow.emissive = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--pick").trim() || "#f2a900");
+  glow.emissiveIntensity = 0.55;
+  pickedMesh.material = glow;
+  const chip = document.getElementById("picked");
+  chip.replaceChildren();
+  path.forEach((p, i) => { if (i) chip.append(" › "); const b = document.createElement(i === path.length - 1 ? "b" : "span"); b.textContent = p; chip.append(b); });
+});
+
+const nav = document.getElementById("devices");
+nav.hidden = DEVICES.length < 2;
+if (DEVICES.length === 1) document.querySelector("h1").textContent = document.title = `${DEVICES[0].name} ケース 3Dビューア`;
+for (const d of DEVICES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.id = d.id; b.textContent = d.name;
+  b.addEventListener("click", () => { location.hash = d.id; });
+  nav.append(b);
+}
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+document.getElementById("xray").addEventListener("change", applyControls);
+document.getElementById("explode").addEventListener("input", applyControls);
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>

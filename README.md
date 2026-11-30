@@ -64,7 +64,7 @@ J1・J6はDEGSONのプラグ式端子台です。信号名は基板表面に印�
 
 ふたはM3の熱圧入インサートとM3×6 mmねじ各4個で固定します。組立手順で、液晶の支持部品、背面端子の結線順、底面のDIPスイッチの向きを確認できます。
 
-[ケース3D（GitHubブラウザー表示）](enclosure/3d-models/Case_Browser.stl)・[ケースSTEP](enclosure/3d-models/Wave-Logger-Case.step)・[編集用SolidCraftモデル](enclosure/3d-models/Wave-Logger-Case.sc)・[底STL](enclosure/print/Wave-Logger-Tray.stl)・[ふたSTL](enclosure/print/Wave-Logger-Lid.stl)・[組立手順とスイッチ・LEDの位置](enclosure/drawings/Assembly.md)・[基板を含む組立STEP](enclosure/3d-models/Wave-Logger-Assembly.step)
+[ケース3D（GitHubブラウザー表示）](enclosure/3d-models/Case_Browser.stl)・[3Dビューア（ダウンロードしてブラウザーで開く）](enclosure/viewer/index.html)・[ケースSTEP](enclosure/3d-models/Wave-Logger-Case.step)・[編集用SolidCraftモデル](enclosure/3d-models/Wave-Logger-Case.sc)・[底STL](enclosure/print/Wave-Logger-Tray.stl)・[ふたSTL](enclosure/print/Wave-Logger-Lid.stl)・[組立手順とスイッチ・LEDの位置](enclosure/drawings/Assembly.md)・[基板を含む組立STEP](enclosure/3d-models/Wave-Logger-Assembly.step)
 
 ## ライセンス
 
