@@ -1,6 +1,6 @@
 # Wave Logger Rev.1 基板配置と取付寸法
 
-100 × 100 mm、2層、板厚1.6 mm。原点は表面から見た奥左で、xは右、yは手前に増える。奥側で配線を接続し、手前で液晶とエンコーダを操作する。裏面図は基板を裏返した向き。[表面配置図](PCB-front.png)・[裏面配置図](PCB-back.png)・[3D図](../enclosure/drawings/PCBA_Front.png)
+100 × 100 mm、2層、板厚1.6 mm。原点は表面から見た奥左で、xは右、yは手前に増える。奥側で配線を接続し、手前で液晶とエンコーダを操作する。裏面図は基板を裏返した向き。[表面配置図](PCB_Placement_Front.png)・[裏面配置図](PCB_Placement_Back.png)・[3D図](../enclosure/drawings/PCBA_Front.png)
 
 | 位置 | 搭載物と向き |
 | --- | --- |
@@ -44,9 +44,9 @@ Groveは両口とも3.3 V。液晶下の手前縁で挿入口を +Y に向け、
 
 ## 現行Rev.1の配置と配線
 
-J1側を奥にして、表面の液晶下にCH1・CH2のリード抵抗を並べた。300 Ω・1 WはR40・R41・R43・R44、240 Ω・¼ WはR39・R42・R63・R64。8本は横置きで実装してから液晶を取り付ける。裏面のR1～R8・R55～R62は0805手はんだ。枠付きのシルク `INPUT RESISTOR MAP / J1 EDGE` は、J1側を上にして裏側から見た相対位置を表す。[表面配置](PCB-front.png)・[裏面配置](PCB-back.png)・[表裏の銅箔パターン](Rev1-copper.pdf)
+J1側を奥にして、表面の液晶下にCH1・CH2のリード抵抗を並べた。300 Ω・1 WはR40・R41・R43・R44、240 Ω・¼ WはR39・R42・R63・R64。8本は横置きで実装してから液晶を取り付ける。裏面のR1～R8・R55～R62は0805手はんだ。枠付きのシルク `INPUT RESISTOR MAP / J1 EDGE` は、J1側を上にして裏側から見た相対位置を表す。[表面配置](PCB_Placement_Front.png)・[裏面配置](PCB_Placement_Back.png)・[表裏の銅箔パターン](Rev1-copper.pdf)
 
-D7・D8の1番はカソードで、シルクの帯とKを合わせる。D7の1番からR40へ、D8の1番からR43へ配線した。R46・R65は絶縁CAN側で直列。現行の工場実装は裏面74点。基板外形、取付穴、端子台、スイッチ、液晶ソケットの位置は11月24日版と同じ。[現行の入稿ファイル](Rev1-order-estimate.md#入稿ファイル)
+D7・D8の1番はカソードで、シルクの帯とKを合わせる。D7の1番からR40へ、D8の1番からR43へ配線した。R46・R65は絶縁CAN側で直列。現行の工場実装は裏面74点。基板外形、取付穴、端子台、スイッチ、液晶ソケットの位置は11月24日版と同じ。[現行の入稿ファイル](Manufacturing.md#入稿ファイル)
 
 ## 11月24日版の配線と製造記録
 
@@ -55,12 +55,12 @@ D7・D8の1番はカソードで、シルクの帯とKを合わせる。D7の1�
 - Grove信号の配線幅は0.25 mm、3V3は0.40 mm。J7・J8の4番は0.50 mm幅のサーマルで本体GNDベタに接続した。WeAct周辺の既設GNDを3区間だけ引き直し、既存信号の銅箔を維持した。R1～R4のランドからGrove信号までの最短は5.826 mm。R1～R4からアンプへ向かう入力線とGrove信号の平面上の交差は0か所。入力抵抗から離れたP1−・P2+の分岐とは、表裏の別層で計3か所交差する。[製造性と絶縁距離の検証](verification/Rev1-DFM.md)
 
 - J8_IO1と差動アンプの基準電圧MID_1V65の間隔は、同一層の配線間で最小2.250 mm、ビア・ランドを含め最小2.075 mm。KiCadのカスタムDRCでもこの2ネットに2.00 mmの最小離隔を指定した。Grove GPIOとアナログ信号の40組で、同層・縁間1 mm未満・角度差5°以内の並走は0か所。[測定結果](verification/Rev1-DFM.md)
-- KiCad 10.0.8でベタを再充填し、Groveを含む確定3シートと照合した。DRC違反0件、未配線0件、回路図との不一致0件。この時点ではQ3・R47・J5・D7を搭載していなかった。F35～F38はR49～R52を経由してJ7・J8へ配線した。[DRC結果](verification/Rev1-DRC.rpt)
+- KiCad 10.0.8でベタを再充填し、Groveを含む確定3シートと照合した。DRC違反0件、未配線0件、回路図との不一致0件。この時点ではQ3・R47・J5・D7を搭載していなかった。F35～F38はR49～R52を経由してJ7・J8へ配線した。[DRC結果](verification/RS485-CAN-Wave-Logger-Rev1-DRC.rpt)
 - OUT1のU6.1→R19.1は2.35 mm、R19.2→PA6は6.06 mm。OUT2のU7.1→R20.1は1.89 mm、R20.2→PB1は7.43 mm。値はパッド間の水平投影配線長。OUT1・OUT2・ADC1_IN・ADC2_INでは、他の信号と同一層・銅箔縁間1 mm以内・角度差5°以内で0.5 mmを超える並走は0か所。
 - 12 V・5 V・CANバス電源の9ネットは配線幅0.50 mm。
 - パスコンの電源パッドから対象ピンまでの直線距離は、C1→U2.8が1.99 mm、C2→U3.8が1.88、C3→U6.8が1.91、C4→U7.8が3.68、C5→U5出力が2.53、C6→J2.2が2.15。C29→U8.7は2.45、C30→U8.13は2.35、C28→PS2出力は2.51、C13→Q1ソースは2.60 mm。C5とC15の出力側パッド間は2.01 mm。
-- JLCPCB Economicは裏面81点・23品種。R53・R54も裏面に実装する。裏面のU8・C15・SW1・SW2は手はんだ。表の挿入部品・モジュール16点とTP12か所もCPLから除外した。[BOM照合表](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/2ac4802/docs/verification/Rev1-BOM-check.md)・[実装座標](../pcb/manufacturing/back-pos.csv)
-- 発注指定は緑レジスト、有鉛HASL。Gerber ZIPに表裏の銅箔・レジスト・シルク、裏面ペースト、外形、めっき・非めっきドリル、Gerberジョブを収録した。外形加工の基準となる線の中心間は100.000 × 100.000 mm。KiCadのジョブファイルのSizeは線幅0.05 mmを含む100.05 × 100.05 mm。裏面ペーストはCPLと同じ81点に対応し、R53・R54の各2パッドを含めて180開口。裏面で手はんだするU8・C15・SW1・SW2にはペースト開口を設けていない。[製造データ](../pcb/manufacturing/RS422-485-Wave-Logger-Gerber.zip)
+- JLCPCB Economicは裏面81点・23品種。R53・R54も裏面に実装する。裏面のU8・C15・SW1・SW2は手はんだ。表の挿入部品・モジュール16点とTP12か所もCPLから除外した。[BOM照合表](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW/blob/2ac4802/docs/verification/Rev1-BOM-check.md)・[実装座標](verification/RS485-CAN-Wave-Logger-Rev1-KiCad-Pos.csv)
+- 発注指定は緑レジスト、有鉛HASL。Gerber ZIPに表裏の銅箔・レジスト・シルク、裏面ペースト、外形、めっき・非めっきドリル、Gerberジョブを収録した。外形加工の基準となる線の中心間は100.000 × 100.000 mm。KiCadのジョブファイルのSizeは線幅0.05 mmを含む100.05 × 100.05 mm。裏面ペーストはCPLと同じ81点に対応し、R53・R54の各2パッドを含めて180開口。裏面で手はんだするU8・C15・SW1・SW2にはペースト開口を設けていない。[製造データ](../pcb/manufacturing/RS485-CAN-Wave-Logger-Rev1-Gerber.zip)
 
 ### MID配線とGNDベタの補強
 

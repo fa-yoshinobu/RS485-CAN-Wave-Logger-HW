@@ -1,6 +1,6 @@
 # Wave LoggerのClassical CAN接続例
 
-J6の配線・抜き差しはCAN側電源を切って行います。C32追加後も活線挿入時の過電圧は未検証です。SW2-1の変更も本体電源・USB・CAN側電源・測定線をすべて外して行います。[残課題](Pre_Order_Review.md)
+J6の配線・抜き差しはCAN側電源を切って行います。C32追加後も活線挿入時の過電圧は未検証です。SW2-1の変更も本体電源・USB・CAN側電源・測定線をすべて外して行います。[残課題](Review.md)
 
 ## 既設回線の通信を読む
 
@@ -24,4 +24,4 @@ J1からRS-422/485の全配線を外し、ロガー本体のUSBを抜きます�
 
 SW1を全極OFFにして `Hardware > CAN > CH2 input` を `CAN wave` にします。`Display > Wave span` を `ADC snapshot` に設定し、通信中に `Hardware > Waveform > Capture now` で取り込むと、Wave画面のCH2に **CAN_H − CAN_L** が出ます。各線のV−に対する電圧を低速で確認するにはLines画面を使います。
 
-[ケース背面の端子配置](wiring/Rear-Terminals.png)・[回路図PDF](RS422-485-Wave-Logger.pdf)・[CANの配線と絶縁境界](../pcb/DC_Power.kicad_sch)
+[ケース背面の端子配置](wiring/Rear-Terminals.png)・[回路図PDF](RS485-CAN-Wave-Logger-Rev1-Schematic.pdf)・[CANの配線と絶縁境界](../pcb/DC_Power.kicad_sch)

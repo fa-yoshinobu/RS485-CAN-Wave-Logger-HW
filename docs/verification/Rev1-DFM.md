@@ -4,9 +4,9 @@
 
 - R68.2近傍の /SD_DAT1 ビアを (14.69, 56.36) → (14.60, 56.40) mmへ移動し、接続する表裏配線を追従させた。C13.1近傍のVCC_SYS分岐を (75.45, 46.90) → (75.25, 47.10) mmへ変更。長い幹線は従来のy=46.90 mmを維持し、末端だけを折り曲げた。
 - TP1～TP12の負のレジスト拡張−0.05 mmを0へ変更。開口拡大に合わせてシルク円半径を0.95→1.00 mmへ変更し、専用 `Tap:TestPoint_Pad_D1.5mm_Silk_Clearance` を登録、基板・回路図の参照を同期した。工場BOM/CPLの部品位置・回転に変更はない。
-- 最終入稿ZIP：11ファイル、SHA-256 `33825928de43ee0bad0322ef2accb7ab807f2c027143bbc4070952fdc53255b3`。最終のライブラリ参照名整理は加工形状を変えない。下の旧記録のZIP・プレビューは履歴として保存する。
+- 製品名変更後の入稿ZIP `RS485-CAN-Wave-Logger-Rev1-Gerber.zip`：11ファイル、SHA-256 `e18c216351eec436a51815788712d3910572e01e5ad4412d195f7eb928c23a14`（`scripts/export_fabrication.py` で出力）。変更前のZIP（`33825928…`）とはシルク表裏だけが異なる。最終のライブラリ参照名整理は加工形状を変えない。下の旧記録のZIP・プレビューは履歴として保存する。
 - 内蔵ブラウザで最終ZIPとBOM/CPLを再アップロードし、23品種74部品を照合、PCB/SMT DFMを再実行。[最終DFM画面](https://jlcdfm.com/viewer?pcbUploadFileId=650152983129534466)・[修正後解析PDF](JLCDFM-2026-11-30-after-fix.pdf)。PDFの基板画像・PCB表・SMT最終行まで描画確認済み。**SMT全18項目はDanger 0 / Warning 0**、部品間隔0.85 mm（Good 50）。
-- [DRC](Rev1-DRC.rpt)：違反0、未配線0、回路図不一致0。[Gerber導体検査](Rev1-Gerber-check.json)：短絡0、断線0、最小異導体間隔0.201 mm、PTH424穴・NPTH8穴。無ネット導体14片は既知のU1無番号ランドに対応し、総合WARNは維持する。ERCはエラー0、既存警告608件。
+- [DRC](RS485-CAN-Wave-Logger-Rev1-DRC.rpt)：違反0、未配線0、回路図不一致0。[Gerber導体検査](Rev1-Gerber-check.json)：短絡0、断線0、最小異導体間隔0.201 mm、PTH424穴・NPTH8穴。無ネット導体14片は既知のU1無番号ランドに対応し、総合WARNは維持する。ERCはエラー0、既存警告608件。
 
 次表はサイトの表示件数（Danger / Warning）。一覧には表示上限があり、件数を基板上の全箇所数と同一視しない。PCB DFMはゼロ件ではなく、以下の寸法・被覆・ネット確認に基づく個別評価とする。
 
@@ -58,20 +58,20 @@ PCB DFMには次の指摘が残る。SMTの0件と混同せず、基板全体を
 - SW1はECE EHS104LD（秋月105064、2個入）、SW2はEHS102LD（秋月108283、1個入）へ変更。専用フットプリント・外形STEP・回路図・手はんだBOMを更新した。ランド幅0.76 mm、長さ1.27 mm、列中心間7.62 mmを維持。外端間8.89 mmは推奨8.9±0.2 mm、内端間6.35 mmは推奨6.3±0.1 mmに収まる。各極の対向接点番号とON方向は従来どおり。[ECE定格・寸法図](https://akizukidenshi.com/goodsaffix/ehs.pdf)
 - EHSの非操作時100 mAを適用し、設定変更は本体電源・USB・測定線・CAN側電源をすべて外す。試験回線の条件は各RS線−7～+12 V、差動電圧絶対値6 V以下。SW1の保守的な接点電流上限は `6/(120×0.99) + 12/(300×0.99) = 90.91 mA`（終端電流とバイアス枝電流の絶対値を加算、同時に最大になるとは仮定しない）。SW2は差動6 Vを上限として `6/(121×0.99) = 50.09 mA`。開閉定格25 mAは通電中の操作許可に使わない。誤配線・故障の過電流保護は含まない。
 - EHSの高さは1.7±0.2 mm。ケース底外面から操作面まで公称4.8 mmとなり、操作窓のXY位置と開口は変更しない。実際の工具操作は試作確認。PS2・SW1・SW2・C32のSTEPは本体外形のみの簡易モデル（リード・つまみ細部なし）。C32はφ6.3×11 mmに修正した。
-- 最終DRCはベタ再充填・回路図照合付きで違反0、未配線0、不一致0。ERCはエラー0・警告608（既存のグリッド外／ライブラリ参照）。[DRC](Rev1-DRC.rpt)・[ERC](Rev1-ERC.rpt)
+- 最終DRCはベタ再充填・回路図照合付きで違反0、未配線0、不一致0。ERCはエラー0・警告608（既存のグリッド外／ライブラリ参照）。[DRC](RS485-CAN-Wave-Logger-Rev1-DRC.rpt)・[ERC](RS485-CAN-Wave-Logger-Rev1-ERC.rpt)
 - Gerber出力設定は修正前基板で再現し、旧ZIPの全8プロット層と日時以外の一致を確認した。最終ZIPは11ファイル、SHA-256 `ca991447596841d1e0fdfb4bae79c88d4f286acb75dae53fe3765b3e98c3c704`。今回変わった製造層はF.Cu・F.Mask・F.Silkscreen・B.Silkscreen。B.Cu・B.Mask・B.Paste・外形・PTH/NPTHドリルは修正前と一致。工場BOM/CPLは74点のまま、座標・面を再出力と照合。裏面ペースト166開口も不変。
 - Gerber・ドリルから導体を再構築したローカル検査では、短絡0、未接続ネット0、銅箔上のパッド369点、最小導体間隔0.201 mm。無ネット導体14片の警告は修正前後で同じ。基板にはWeActソケットU1の無番号・無ネットランド14点があり、警告の代表座標もこの位置に対応する。総合結果はWARNのまま記録する。[検査JSON](Rev1-Gerber-check.json)
 - 基板3Dの表裏画像、配線PNG・PDF、回路図PDF、ネットリストを更新。手はんだ実装図とケース込み組立STEPは旧版と明示した。現行ZIPのJLCDFMは上記のとおり実行済み。PCB側の残る指摘、H1とJ1の実物公差、スイッチ窓の操作性は未確認。
 
 ## 2026-11-30 基板修正前の追加レビュー
 
-DRCをベタ再充填・回路図照合付きで再実行し、違反・未配線・不一致は各0件。ERCはエラー0件・警告608件。基板・回路図・Gerberは今回変更していない。KHS定格、活線挿入の未検証条件、PS2とTP12の本体投影の重なりを確認し、配線・組立手順の無条件の使用許可を訂正した。[現行の残課題](../Pre_Order_Review.md)
+DRCをベタ再充填・回路図照合付きで再実行し、違反・未配線・不一致は各0件。ERCはエラー0件・警告608件。基板・回路図・Gerberは今回変更していない。KHS定格、活線挿入の未検証条件、PS2とTP12の本体投影の重なりを確認し、配線・組立手順の無条件の使用許可を訂正した。[現行の残課題](../Review.md)
 
 ## 2026-11-30 PS2の交換とC32の追加
 
 - PS2をMINMAX M78AR05-1（入力6.5～32 V、1秒間のサージ34 V）に交換し、PS2の入力に電解コンデンサC32（47 µF・50 V、φ6.3 mm、2.5 mmピッチ）を追加した。C32は表面の (64.20, 13.70) mm で、CAN_VINとCAN_V−の間に入る。+側は裏面の幅0.5 mm・長さ1.57 mmの配線で既設のCAN_VINにつなぎ、−側はCAN_V−のベタにつながる。C32は絶縁CANの区画の内側にある。
 - C32のランドと重なった裏面の文字 `SW2-1 ON: CAN 121Ω` を、中心 (53.30, 13.575) mm に移した。C32の部品番号は表のシルクに入る場所がないため、F.Fabにだけ置いた。
-- KiCad 10.0.8でベタを再充填し、DRC違反・未配線・回路図との不一致は各0件。ERCはエラー0件、警告608件（グリッド外485件、ライブラリ参照123件）。[DRC](Rev1-DRC.rpt)・[ERC](Rev1-ERC.rpt)・[ネットリスト](Rev1-netlist.xml)
+- KiCad 10.0.8でベタを再充填し、DRC違反・未配線・回路図との不一致は各0件。ERCはエラー0件、警告608件（グリッド外485件、ライブラリ参照123件）。[DRC](RS485-CAN-Wave-Logger-Rev1-DRC.rpt)・[ERC](RS485-CAN-Wave-Logger-Rev1-ERC.rpt)・[ネットリスト](Rev1-netlist.xml)
 - Gerberは、工場BOMに含まれない部品のパッドから B.Paste を外した作業コピーで、シルクからレジスト開口を除いて（kicad-cliの `--subtract-soldermask`）出力した。11月29日版の基板をこの手順で出力し直すと、シルク・銅箔・ドリルがZIPと一致した。
 - C32追加時（TP12・スイッチ修正前）のGerber ZIPのSHA-256は `51a7119785d416999166e5534030732bb54379ce741e87885976ccd5f2a77f20`。裏面ペーストは166開口で、11月29日版と同じ。めっき穴の変更はC32の2穴の追加だけ。CAN_V−以外のベタは変わっていない。
 - この変更時点ではJLCDFM未実施。後のPS2・TP12・スイッチ修正版は11月30日の記録を参照。
@@ -81,7 +81,7 @@ DRCをベタ再充填・回路図照合付きで再実行し、違反・未配�
 - ビア3点をR67・R68の裏面ランド外に移した。穴外周から各抵抗の最も近いランドまで、R67の電源ビアは0.466 mm、R68の電源ビアは0.690 mm、R68のSD_DAT1ビアは0.280 mm。WeAct側ランドとの距離が0.06 mmだったR67外形線は片側を省き、残る線の幅を0.15 mmにした。
 - J1の1～4番は順に `CH1+ / CH1- / CH2+ / CH2-`。回路図と裏面シルクをLCDのチャネル名に合わせた。5番は回路図でGND、シルクでSG。
 - JLCDFMで検査したGerber ZIPのSHA-256は `5363cf0d5a11b0ff5b296a52d215b738d234b72689ac62413c441553523f7d5f`。KiCadのDRC違反・未配線・回路図との不一致は各0件。工場実装74点の位置・回転と裏面ペースト166開口は修正前から同一。JLCDFMの裏面一覧でも参照番号74点が一致した。
-- 再生成したGerber ZIPのSHA-256は `bc34686a41c05944bba2d792b4f24aa61e50b4b384b1ca8502746da75466b206`。全11ファイルを検査時のZIPと照合し、生成日時を除いて内容が一致した。[現行Gerber](../../pcb/manufacturing/RS422-485-Wave-Logger-Gerber.zip)
+- 再生成したGerber ZIPのSHA-256は `bc34686a41c05944bba2d792b4f24aa61e50b4b384b1ca8502746da75466b206`。全11ファイルを検査時のZIPと照合し、生成日時を除いて内容が一致した。[現行Gerber](../../pcb/manufacturing/RS485-CAN-Wave-Logger-Rev1-Gerber.zip)
 - 最終版の基板DFMでパッド内ビアは警告3件から0件、ビア対パッドとシルク対パッドはDanger各1件から0件。SMT DFMの端子―穴近接はDanger 3件から0件になり、全項目のDanger・Warningが各0件。[最終版のPCB・SMT DFMレポート](JLCDFM-2026-11-26.pdf)
 - 基板DFMではシルク対穴が89件、挿入ランド対SMDランドが50件のDanger表示。ビアを除く露出した丸穴と長穴をGerberで照合し、シルクとの最小間隔は表0.515 mm、裏0.299 mm。裏面の別ネットまたは無番号の挿入ランドと工場実装ランドの最小間隔は、WeActソケットの無番号ランドとR66.2の0.239 mm。信号付きランドとの最小はF14とR66.2の0.299 mm。レジストブリッジは0件。ソケット周辺のこて先の作業性は試作時に確認する。
 
@@ -89,35 +89,35 @@ DRCをベタ再充填・回路図照合付きで再実行し、違反・未配�
 
 - microSDプルアップ追加後のGerberでPCB DFMとSMT DFMを実行した。PCB DFMのDanger表示はシルク対穴91件、挿入ランド対SMDランド50件、ビア対パッド1件、シルク対パッド1件。パッド内ビアは警告3件、レジストブリッジと未接続配線端は各0件。[PCB・SMT DFMレポート](JLCDFM-2026-11-26-before-fix.pdf)
 - SMT DFMのDangerは端子―穴近接の3件。部品干渉、部品間隔の危険・警告、ランドのない端子は各0件。端子―穴近接はR67が0 mm、R68が0 mmと0.05 mm。KiCadでビアφ0.30 mmの座標を確認し、R67.1・R68.1はVDD33のビア中心がランド内、R68.2はSD_DAT1のビア穴外周がランドにかかることを確認した。
-- 工場実装74点の参照番号を裏面プレビューで照合し、工場実装部品の向きと裏面ペースト166開口も確認済み。[実装向きの記録](../Rev1-order-estimate.md#実装向きの確認)
+- 工場実装74点の参照番号を裏面プレビューで照合し、工場実装部品の向きと裏面ペースト166開口も確認済み。[実装向きの記録](../Manufacturing.md#実装向きの確認)
 - 検査したGerber ZIPのSHA-256は `4ed3a873b01771fb53d1f73cec2c4bffb3f29625fc8afffa398443e862d54ca9`。
 
 ## 2026-11-25 発注用データ
 
-- 基板は100 × 100 mm、2層。KiCad 10.0.8のDRC違反、未配線、回路図との不一致は各0件。ERCはエラー0件、警告618件。[DRC](Rev1-DRC.rpt)・[ERC](Rev1-ERC.rpt)・[表裏の配線](../Rev1-copper.pdf)
+- 基板は100 × 100 mm、2層。KiCad 10.0.8のDRC違反、未配線、回路図との不一致は各0件。ERCはエラー0件、警告618件。[DRC](RS485-CAN-Wave-Logger-Rev1-DRC.rpt)・[ERC](RS485-CAN-Wave-Logger-Rev1-ERC.rpt)・[表裏の配線](../Rev1-copper.pdf)
 - キャリア上のWeAct用の穴は、外側の2列×15極が2組、計60穴（φ1.02 mm）。P5直下の8座標にドリル穴がないことを製造用ドリルで確認した。キャリア全体の加工穴は421個。内訳はビア272個、部品用のめっき穴141個（長穴3個を含む）、非めっき穴8個。全数の中心位置と工具径をKiCad基板に照合した。
-- 工場実装は裏面23品種70点。工場BOM・CPLの部品番号を照合し、CPLの位置と実装面は現行基板から再出力した座標と一致した。裏ペースト158開口の中心も70部品のパッド位置に一致した。[BOMと実装座標](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/2ac4802/docs/verification/Rev1-BOM-check.md)
+- 工場実装は裏面23品種70点。工場BOM・CPLの部品番号を照合し、CPLの位置と実装面は現行基板から再出力した座標と一致した。裏ペースト158開口の中心も70部品のパッド位置に一致した。[BOMと実装座標](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW/blob/2ac4802/docs/verification/Rev1-BOM-check.md)
 - 絶縁CANと本体の銅箔間隔は、表で最小5.899 mm（F2の2番とJ4の3番）、裏で最小4.000 mm（CAN_V−とGNDのベタ間）。本体GNDのパッド59個・ビア143個・配線197本と、表24片・裏25片のベタはCAD上ですべて同一の導体に接続されている。
 - 全421穴について、露出穴からシルクまでの最短距離は表0.515 mm、裏0.299 mm。シルクから0.15 mm以内に入る穴は表32個、裏38個で、いずれもその面のレジストに開口がない。TSVの座標は製造Gerber座標。負の距離はドリル穴とシルクの重なりを表す。[全穴の照合結果](Silk-hole-clearance.tsv)
-- 工場実装後の手はんだを考慮し、挿入部品ランドとSMDランドの外周間距離が2.50 mm以内となる238組を記録した。別ネットまたは無番号ランドとの最短はU7.1とR20.2の0.615 mm。実物のこてでの作業性は未確認。[ランド間隔の照合結果](PTH-SMD-clearance.tsv)・[手はんだ実装図](../../enclosure/drawings/Hand-Solder-Assembly-Rev1.pdf)
+- 工場実装後の手はんだを考慮し、挿入部品ランドとSMDランドの外周間距離が2.50 mm以内となる238組を記録した。別ネットまたは無番号ランドとの最短はU7.1とR20.2の0.615 mm。実物のこてでの作業性は未確認。[ランド間隔の照合結果](PTH-SMD-clearance.tsv)・[手はんだ実装図](../../enclosure/drawings/RS485-CAN-Wave-Logger-Rev1-Hand-Solder-Assembly.pdf)
 - 表面リード抵抗8本を横置きしたとき、液晶下面との設計上の隙間は最小8.44 mm。裏面のリード突出を1.0 mm以内にすると、ケース床まで最小3.50 mmとなる。[取付条件](../../enclosure/drawings/Assembly.md#液晶とエンコーダーの支持)
-- D7・D8はBAT54Xで、帯側が1番（K）。底面から端子台を上にして見た場合のカソードはD7が下、D8が右。[実装プレビューでの極性確認](../Rev1-order-estimate.md#d7d8の極性確認)
+- D7・D8はBAT54Xで、帯側が1番（K）。底面から端子台を上にして見た場合のカソードはD7が下、D8が右。[実装プレビューでの極性確認](../Manufacturing.md#d7d8の極性確認)
 
 11月25日版のGerberには、WeActのP5直下にあったキャリア側の穴を省いた配線を使用した。旧レポートはP5穴を含む版の記録。[P5穴を含む版のJLCDFMレポート](JLCDFM-Rev1.pdf)
 
-- 基板のSHA-256は `76d5fef31d366160f0d477e3d084bcec721a8bf68abc83433f9bec53de8ca8a3`、11ファイルのGerber ZIPは `6fe05bbcd6d8f4f2a5bc216f5874dcb376dd891fccbe90a05df35326c7f9b37e`。[基板](../../pcb/RS422-485-Wave-Logger.kicad_pcb)・[製造ZIP](../../pcb/manufacturing/RS422-485-Wave-Logger-Gerber.zip)
+- 基板のSHA-256は `76d5fef31d366160f0d477e3d084bcec721a8bf68abc83433f9bec53de8ca8a3`、11ファイルのGerber ZIPは `6fe05bbcd6d8f4f2a5bc216f5874dcb376dd891fccbe90a05df35326c7f9b37e`。[基板](../../pcb/RS485-CAN-Wave-Logger.kicad_pcb)・[製造ZIP](../../pcb/manufacturing/RS485-CAN-Wave-Logger-Rev1-Gerber.zip)
 
 ## 2026-11-24 基板の検証記録
 
 以下の寸法・部品数・ファイルのハッシュ値は11月24日版の設計記録に対応する。
 
-対象はGrove J7・J8を搭載した100 × 100 mm基板。板厚1.6 mm、2層、外層銅35 µm、緑レジスト、有鉛HASL、JLCPCB Economicで裏面を実装する。数値は最終KiCad基板と入稿用ガーバーから測定した設計寸法。[板メーカーの加工能力](https://jlcpcb.com/capabilities/pcb-capabilities)・[発注条件と費用](../Rev1-order-estimate.md)
+対象はGrove J7・J8を搭載した100 × 100 mm基板。板厚1.6 mm、2層、外層銅35 µm、緑レジスト、有鉛HASL、JLCPCB Economicで裏面を実装する。数値は最終KiCad基板と入稿用ガーバーから測定した設計寸法。[板メーカーの加工能力](https://jlcpcb.com/capabilities/pcb-capabilities)・[発注条件と費用](../Manufacturing.md)
 
 ## 基板・配線
 
 | 検査項目 | 結果 |
 |---|---|
-| 回路図との整合 | KiCad 10.0.8でベタを再充填。DRC違反0件、未配線0件、回路図との不一致0件。3枚の回路図はERCエラー0件、警告579件（グリッド外468件、埋め込み記号のライブラリ参照111件）。[DRC](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/85fb58b/pcb/verification/Rev1-DRC.rpt)・[ERC](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/85fb58b/pcb/verification/Rev1-ERC.rpt) |
+| 回路図との整合 | KiCad 10.0.8でベタを再充填。DRC違反0件、未配線0件、回路図との不一致0件。3枚の回路図はERCエラー0件、警告579件（グリッド外468件、埋め込み記号のライブラリ参照111件）。[DRC](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW/blob/85fb58b/pcb/verification/Rev1-DRC.rpt)・[ERC](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW/blob/85fb58b/pcb/verification/Rev1-ERC.rpt) |
 | 加工外形 | 基板外形線の中心間で100.000 × 100.000 mm。Gerberジョブの100.05 mmは幅0.05 mmの外形線込み。銅箔から外形線中心まで最小0.5005 mm。 |
 | 銅箔 | 基板全体の最小線幅0.200 mm。通常の異ネット間クリアランス0.200 mmのDRCを通過した。 |
 | Grove信号・給電 | 8本の信号ネットをU1・R49～R54・J7・J8のパッド番号で照合。信号幅0.25 mm、追加の3V3配線幅0.40 mm。J7・J8のGNDは幅0.50 mmのサーマルで本体側のベタへ接続した。既設の本体GNDは3線分を引き直し、元と同じ幅0.20 mmで接続した。 |
@@ -249,14 +249,14 @@ J8_IO1とMID_1V65の反対面の中心線交差は0か所。
 
 ## 実装と機構
 
-- 入稿BOMは23品種。CPLとback-pos.csvの81個の参照番号、裏面、中心座標を照合した。回転は下記の6点をJLCPCB用CPLで補正。R49～R52がC22775（100 Ω 0603）の4点、R53・R54がC23162（4.7 kΩ 0603）の2点。手はんだのJ7・J8・U8・C15・SW1・SW2はCPL・ペーストの対象外。[BOMとCPLの照合結果](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/2ac4802/docs/verification/Rev1-BOM-check.md)
+- 入稿BOMは23品種。CPLとback-pos.csvの81個の参照番号、裏面、中心座標を照合した。回転は下記の6点をJLCPCB用CPLで補正。R49～R52がC22775（100 Ω 0603）の4点、R53・R54がC23162（4.7 kΩ 0603）の2点。手はんだのJ7・J8・U8・C15・SW1・SW2はCPL・ペーストの対象外。[BOMとCPLの照合結果](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW/blob/2ac4802/docs/verification/Rev1-BOM-check.md)
 - J7・J8の挿入口は基板手前端のy = 100.000 mmにそろう。液晶下面との公称隙間は各6.04 mm。正面窓から挿入口までケーブル断面と仮定した指先の通過をCADで確認した。ラッチの押点とストローク、実物での解除は未確認。[組立と操作範囲](../../enclosure/drawings/Assembly.md)
 - J1・J6の端子台は5.08 mmピッチ・穴φ1.30 mm。J4のセンター端子がプラス、外筒がGND。J4の実装は丸端長穴、端子台の3D表示は同ピッチの近似モデル。最終的な嵌合は実物未検証。[端子台の寸法図](https://akizukidenshi.com/goodsaffix/APF-14X.pdf)・[DCジャックの寸法図](https://akizukidenshi.com/goodsaffix/mj179ph_mj180ph.pdf)
 
 | 出力ファイル | SHA-256 |
 |---|---|
-| [基板](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/85fb58b/pcb/RS422-485-Wave-Logger.kicad_pcb) | `3d2002b710ba1021891ec9c8a857b39c9e5bd37a0b3474ddd12b0ae4511607e8` |
-| [Gerber ZIP・11ファイル](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/85fb58b/pcb/manufacturing/RS422-485-Wave-Logger-Gerber.zip) | `c53a493e978a05f06e8b0c15aba88daa14e438be9e534de6663643e7fa0d874d` |
+| [基板](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW/blob/85fb58b/pcb/RS422-485-Wave-Logger.kicad_pcb) | `3d2002b710ba1021891ec9c8a857b39c9e5bd37a0b3474ddd12b0ae4511607e8` |
+| [Gerber ZIP・11ファイル](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW/blob/85fb58b/pcb/manufacturing/RS422-485-Wave-Logger-Gerber.zip) | `c53a493e978a05f06e8b0c15aba88daa14e438be9e534de6663643e7fa0d874d` |
 
 表裏のシルクを更新し、Gerberの版情報を `1` に設定した。再見積版と比較して銅箔・レジスト・裏ペースト・外形・穴の加工形状は一致した。裏ペーストの180開口は入稿CPLの81部品に対応する。
 

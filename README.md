@@ -1,12 +1,12 @@
-# RS-422／RS-485 波形ロガー | Rev.1
+# RS-485/CAN Wave Logger | Rev.1
 
 RS-422と2線・4線式RS-485の通信と差動波形、絶縁CAN（DeviceNet対応）のフレームをmicroSDに記録するロガー。通常は受信専用で、RS-485とCANの送信は切り離した試験回線で行う設計です。
 
 ## 現在の状況
 
-2026-11-30にRev.1を試作発注済み（ユーザー申告）。基板5枚、Economic裏面実装2枚です。[発注記録・データのハッシュ](docs/Order-2026-11-30.md)。DRC違反・未配線・回路図との不一致は各0件。ERCはエラー0件、警告608件。裏面74点を工場実装し、挿入部品と抵抗24点などを手はんだする構成です。波形記録の性能とケースへの実装は試作機で確認します。[入稿ファイルと確認結果](docs/Rev1-order-estimate.md#入稿ファイル)
+Rev.1は未発注です（2026-11-30時点）。DRC違反・未配線・回路図との不一致は各0件。ERCはエラー0件、警告608件。裏面74点を工場実装し、挿入部品と抵抗24点などを手はんだする構成です。波形記録の性能とケースへの実装は試作機で確認します。[入稿ファイルと確認結果](docs/Manufacturing.md#入稿ファイル)
 
-PS2とTP12の重なりを解消し、SW1・SW2を非操作時100 mAのECE EHSへ変更しました。スイッチ設定とJ6接続は無通電で行います。現行GerberのJLCDFMは実施・個別評価済みです。H1とJ1のすきま、手はんだ作業性などは試作機で確認します。[残課題と使用条件](docs/Pre_Order_Review.md)
+PS2とTP12の重なりを解消し、SW1・SW2を非操作時100 mAのECE EHSへ変更しました。スイッチ設定とJ6接続は無通電で行います。現行GerberのJLCDFMは実施・個別評価済みです。H1とJ1のすきま、手はんだ作業性などは試作機で確認します。[残課題と使用条件](docs/Review.md)
 
 ## 接続例
 
@@ -20,11 +20,11 @@ J1・J6はDEGSONのプラグ式端子台です。信号名は基板表面に印�
 
 | 目的 | 資料 |
 | --- | --- |
-| 手はんだ部品を用意する | [手はんだ部品表](pcb/manufacturing/Hand_Assembly_BOM.csv)（ソケットに装着するマイコンと液晶も記載） |
-| JLCPCBに実装を依頼する | [JLCPCB実装部品表](pcb/manufacturing/JLCPCB-BOM.csv) |
-| 回路を確認する | [回路図PDF](docs/RS422-485-Wave-Logger.pdf)・[KiCadデータ](pcb/) |
-| 設計と寸法を確認する | [基板配置・取付寸法](docs/PCB-Rev1.md)・[両面の配線図PDF](docs/Rev1-copper.pdf)・[ケース組立](enclosure/drawings/Assembly.md) |
-| 基板を製造・実装する | [入稿ファイルと発注条件](docs/Rev1-order-estimate.md#入稿ファイル)・[手はんだ実装図](enclosure/drawings/Hand-Solder-Assembly-Rev1.pdf) |
+| 手はんだ部品を用意する | [手はんだ部品表](pcb/manufacturing/RS485-CAN-Wave-Logger-Rev1-Hand-BOM.csv)（ソケットに装着するマイコンと液晶も記載） |
+| JLCPCBに実装を依頼する | [JLCPCB実装部品表](pcb/manufacturing/RS485-CAN-Wave-Logger-Rev1-PCBA-BOM.csv) |
+| 回路を確認する | [回路図PDF](docs/RS485-CAN-Wave-Logger-Rev1-Schematic.pdf)・[KiCadデータ](pcb/) |
+| 設計と寸法を確認する | [基板配置・取付寸法](docs/Design.md)・[両面の配線図PDF](docs/Rev1-copper.pdf)・[ケース組立](enclosure/drawings/Assembly.md) |
+| 基板を製造・実装する | [入稿ファイルと発注条件](docs/Manufacturing.md#入稿ファイル)・[手はんだ実装図](enclosure/drawings/RS485-CAN-Wave-Logger-Rev1-Hand-Solder-Assembly.pdf) |
 | 検証結果を確認する | [現行Rev.1の製造性検証](docs/verification/Rev1-DFM.md)・[検証レポート一覧](docs/verification/) |
 
 ## 基板の外観
@@ -70,6 +70,6 @@ J1・J6はDEGSONのプラグ式端子台です。信号名は基板表面に印�
 
 本プロジェクトのオリジナルのハードウェア設計を **CERN Open Hardware Licence Version 2 – Weakly Reciprocal（`CERN-OHL-W-2.0`）** で公開します。[ライセンス全文](LICENSE)
 
-対象は、KiCadの回路図・基板・プロジェクトとプロジェクト独自のライブラリ、編集用ケースモデル、独自の部品モデル、およびこれらに対応する製造・組立データのうち本プロジェクトが権利を持つ部分です。編集用ソースと製造・組立に必要な情報は、このリポジトリの [KiCadデータ](pcb/)・[ケースデータ](enclosure/)・[製造資料](docs/Rev1-order-estimate.md) にあります。[Source Location](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW)
+対象は、KiCadの回路図・基板・プロジェクトとプロジェクト独自のライブラリ、編集用ケースモデル、独自の部品モデル、およびこれらに対応する製造・組立データのうち本プロジェクトが権利を持つ部分です。編集用ソースと製造・組立に必要な情報は、このリポジトリの [KiCadデータ](pcb/)・[ケースデータ](enclosure/)・[製造資料](docs/Manufacturing.md) にあります。[Source Location](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW)
 
 第三者のデータには各権利者の利用条件が適用されます。KiCad標準ライブラリにはKiCadのライセンスが適用されます。[KiCadライブラリのライセンス](https://www.kicad.org/libraries/license/)

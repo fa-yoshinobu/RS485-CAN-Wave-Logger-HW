@@ -1,6 +1,6 @@
 # Wave LoggerのDeviceNet接続例
 
-**接続作業はネットワークのバス電源を切って行います。** 現行基板は活線挿抜時の過電圧を未検証です。下記は接続後にネットワークを再通電して観測する手順です。[電源の制約](Pre_Order_Review.md)
+**接続作業はネットワークのバス電源を切って行います。** 現行基板は活線挿抜時の過電圧を未検証です。下記は接続後にネットワークを再通電して観測する手順です。[電源の制約](Review.md)
 
 ## 稼働中のネットワークを観測する
 
@@ -22,4 +22,4 @@ SW1を全極OFFにして `Hardware > CAN > CH2 input` を `CAN wave`、`Display 
 
 生産ネットワークから切り離した卓上回線では、ロガーとACKを返す対向機を同じ速度にして、`Test mode` をONにするとJ6から標準CANの試験フレームを送れます。これは物理配線とCAN送受信の確認用です。DeviceNetのスキャンやI/O通信の開始にはDeviceNetスキャナを使用します。[試験送信の結線・操作](Wiring-CAN.md)
 
-[ケース背面の端子配置](wiring/Rear-Terminals.png)・[回路図PDF](RS422-485-Wave-Logger.pdf)・[DeviceNetのケーブルと線色](https://literature.rockwellautomation.com/idc/groups/literature/documents/um/dnet-um072_-en-p.pdf)
+[ケース背面の端子配置](wiring/Rear-Terminals.png)・[回路図PDF](RS485-CAN-Wave-Logger-Rev1-Schematic.pdf)・[DeviceNetのケーブルと線色](https://literature.rockwellautomation.com/idc/groups/literature/documents/um/dnet-um072_-en-p.pdf)

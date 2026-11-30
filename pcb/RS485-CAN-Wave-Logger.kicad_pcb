@@ -8,8 +8,8 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "RS-422/485 Wave Logger")
-		(date "2026-11-25")
+		(title "RS-485/CAN Wave Logger")
+		(date "2026-11-30")
 		(rev "1")
 		(comment 1 "Designed by FA Labo")
 	)
@@ -3701,8 +3701,8 @@
 			)
 		)
 		(path "/39514389-08ea-49b0-89aa-15c195f1c4cc")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5210,8 +5210,8 @@
 			)
 		)
 		(path "/53be0000-abcd-4100-8500-000000000069")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -6334,8 +6334,8 @@
 			)
 		)
 		(path "/53be0000-abcd-4100-8500-000000000139")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -7282,8 +7282,8 @@
 			)
 		)
 		(path "/cf852526-dd72-457f-b582-2601d9857a36")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9415,8 +9415,8 @@
 			)
 		)
 		(path "/a36f523e-8778-4101-bc0e-9642c59029a4")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11794,8 +11794,8 @@
 			)
 		)
 		(path "/b7462d95-4452-4160-bca6-f67e4329918d")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12282,7 +12282,7 @@
 			)
 		)
 		(path "/22024a19-a725-4253-bc36-c628348d7b32")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12608,7 +12608,7 @@
 			)
 		)
 		(path "/4d914fa6-af92-4335-8039-171f7aac7b38")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12762,8 +12762,8 @@
 			)
 		)
 		(path "/d8bac217-b6cd-4afc-8670-60a9f4ac2e44")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15560,8 +15560,8 @@
 			)
 		)
 		(path "/e92ff172-207e-4a36-b2a7-cb90297739cb")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15889,7 +15889,7 @@
 			)
 		)
 		(path "/311192d6-24e4-44c9-b915-6a801bf19e85")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16872,8 +16872,8 @@
 			)
 		)
 		(path "/a2ce5b56-4b31-4881-b5ec-2df4a83f8e0f")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17405,7 +17405,7 @@
 			)
 		)
 		(path "/93f816bf-6634-4784-a417-4b92aa8d6aea")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18127,8 +18127,8 @@
 			)
 		)
 		(path "/dbfcb8b9-8b7a-4cef-9a57-0b6033c2ea1e")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19019,8 +19019,8 @@
 			)
 		)
 		(path "/6148fa2a-23de-46f1-932c-69ca8b957244")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20106,8 +20106,8 @@
 			)
 		)
 		(path "/9af2b84a-ff58-4922-8ef4-755e5cb5eae8")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20944,8 +20944,8 @@
 			)
 		)
 		(path "/cac96a42-f393-403b-8845-4d436a904890")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21460,8 +21460,8 @@
 			)
 		)
 		(path "/623a2282-4fba-45e4-942d-679efff0e605")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26160,8 +26160,8 @@
 			)
 		)
 		(path "/52c498b6-85de-4982-a872-63c99f6ee672")
-		(sheetname "RS422-485-Wave-Logger")
-		(sheetfile "RS422-485-Wave-Logger.kicad_sch")
+		(sheetname "RS485-CAN-Wave-Logger")
+		(sheetfile "RS485-CAN-Wave-Logger.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26982,7 +26982,7 @@
 			)
 		)
 	)
-	(gr_text "V- 竕 GND"
+	(gr_text "V- ≠ GND"
 		(at 71 25.45 0)
 		(layer "F.SilkS")
 		(uuid "a3ec278a-f8d0-47f6-a1ef-c0d611c205b0")
@@ -27092,7 +27092,7 @@
 			)
 		)
 	)
-	(gr_text "RS-422/485 / REV.${REVISION}"
+	(gr_text "RS-485/CAN / REV.${REVISION}"
 		(at 68.5 41 0)
 		(layer "F.SilkS")
 		(uuid "f2380e25-2550-54df-83d3-203e41c01bd4")
@@ -27560,7 +27560,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "RS-422/485 WAVE LOGGER / REV.${REVISION} / ${ISSUE_DATE}"
+	(gr_text "RS-485/CAN WAVE LOGGER / REV.${REVISION} / ${ISSUE_DATE}"
 		(at 50 87 0)
 		(layer "B.SilkS")
 		(uuid "176f8bda-38ea-4ca6-a5fb-8aa4def3f4e3")
