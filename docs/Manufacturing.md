@@ -12,7 +12,7 @@
 
 Gerber ZIPと検査記録は `scripts/export_fabrication.py` で出力する（KiCad付属のPythonで実行。ERCエラー・DRC違反があれば出力しない）。BOM・CPLは手で管理し、スクリプトが参照番号・座標・裏面ペースト開口を基板と照合する。結果は `docs/verification/` の `-validation.txt` に残る。
 
-**発注時点の確認：** PS2・TP12の配置修正とスイッチ交換を反映済み。現行ZIPのJLCDFMとPCBA配置を確認し、SMTのDanger・Warningは0件です。PCB側の指摘は追加修正と個別評価を実施済みです。H1・J1の機構公差と手はんだ作業性・スイッチ操作性は実物確認が残ります。[最新の残課題](Review.md)
+**発注時点の確認：** PS2・TP12の配置修正とスイッチ交換を反映済み。現行ZIPのJLCDFMとPCBA配置を確認し、SMTのDanger・Warningは0件です。PCB側の指摘は追加修正と個別評価を実施済みです。H1・J1の機構公差、手はんだ作業性、スイッチ操作性は試作品で確認します。[最新の発注判定](Review.md)
 
 WeAct用ソケットは外周60穴。基板1枚あたりの工場実装は裏面23品種74点。microSD用R66～R69には既存の47 kΩ品 C25819を使い、カードと同じWeAct P3.5のVDD33に接続する。Gerber・BOM・CPLはこの3ファイルを組み合わせる。
 
