@@ -59,7 +59,7 @@ D7・D8の1番はカソードで、シルクの帯とKを合わせる。D7の1�
 - OUT1のU6.1→R19.1は2.35 mm、R19.2→PA6は6.06 mm。OUT2のU7.1→R20.1は1.89 mm、R20.2→PB1は7.43 mm。値はパッド間の水平投影配線長。OUT1・OUT2・ADC1_IN・ADC2_INでは、他の信号と同一層・銅箔縁間1 mm以内・角度差5°以内で0.5 mmを超える並走は0か所。
 - 12 V・5 V・CANバス電源の9ネットは配線幅0.50 mm。
 - パスコンの電源パッドから対象ピンまでの直線距離は、C1→U2.8が1.99 mm、C2→U3.8が1.88、C3→U6.8が1.91、C4→U7.8が3.68、C5→U5出力が2.53、C6→J2.2が2.15。C29→U8.7は2.45、C30→U8.13は2.35、C28→PS2出力は2.51、C13→Q1ソースは2.60 mm。C5とC15の出力側パッド間は2.01 mm。
-- JLCPCB Economicは裏面81点・23品種。R53・R54も裏面に実装する。裏面のU8・C15・SW1・SW2は手はんだ。表の挿入部品・モジュール16点とTP12か所もCPLから除外した。[BOM照合表](verification/Rev1-BOM-check.md)・[実装座標](../pcb/manufacturing/back-pos.csv)
+- JLCPCB Economicは裏面81点・23品種。R53・R54も裏面に実装する。裏面のU8・C15・SW1・SW2は手はんだ。表の挿入部品・モジュール16点とTP12か所もCPLから除外した。[BOM照合表](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/2ac4802/docs/verification/Rev1-BOM-check.md)・[実装座標](../pcb/manufacturing/back-pos.csv)
 - 発注指定は緑レジスト、有鉛HASL。Gerber ZIPに表裏の銅箔・レジスト・シルク、裏面ペースト、外形、めっき・非めっきドリル、Gerberジョブを収録した。外形加工の基準となる線の中心間は100.000 × 100.000 mm。KiCadのジョブファイルのSizeは線幅0.05 mmを含む100.05 × 100.05 mm。裏面ペーストはCPLと同じ81点に対応し、R53・R54の各2パッドを含めて180開口。裏面で手はんだするU8・C15・SW1・SW2にはペースト開口を設けていない。[製造データ](../pcb/manufacturing/RS422-485-Wave-Logger-Gerber.zip)
 
 ### MID配線とGNDベタの補強

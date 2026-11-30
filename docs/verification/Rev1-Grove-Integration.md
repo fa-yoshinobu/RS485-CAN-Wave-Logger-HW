@@ -17,7 +17,7 @@ Rev1の回路図・基板・製造データにGrove 2口を反映した。旧差
 ## 配置と検証
 
 - J7は (35.00, 95.10) mm、J8は (55.00, 95.10) mmの表面。両口とも挿入口を手前（+Y）の y = 100.00 mmにそろえた。液晶基板下面との公称隙間は6.04 mm。ケーブルと指先を仮定した通過経路をCADで確認した。実物でのラッチ解除は未確認。[基板配置](../PCB-Rev1.md)・[ケースの組み立て](../../enclosure/drawings/Assembly.md)
-- R49～R54は裏面。J7のI²Cクロック（SCL）はR53、データ（SDA）はR54で、それぞれ4.7 kΩを介して3.3 Vへプルアップする。当時の入稿用BOMは23品種、CPLは81点。[R53・R54の実装記録](Rev1-Grove-Pullups.md)・[BOM・CPL照合](Rev1-BOM-check.md)
+- R49～R54は裏面。J7のI²Cクロック（SCL）はR53、データ（SDA）はR54で、それぞれ4.7 kΩを介して3.3 Vへプルアップする。当時の入稿用BOMは23品種、CPLは81点。[R53・R54の実装記録](Rev1-Grove-Pullups.md)・[BOM・CPL照合](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-HW/blob/2ac4802/docs/verification/Rev1-BOM-check.md)
 - 信号線幅は0.25 mm、3V3配線は0.40 mm。GroveコネクタのGNDは0.50 mm幅のサーマルで本体GNDベタに接続した。CAN側と本体側の最小銅箔間隔は表5.899 mm、裏4.000 mm。[DFM](Rev1-DFM.md)
 - DRC違反・未配線・回路図との不一致は各0件。ERCはエラー0件、警告579件。[DRC](Rev1-DRC.rpt)・[ERC](Rev1-ERC.rpt)・[現行の製造・部品手配](../Rev1-order-estimate.md)
 

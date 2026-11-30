@@ -22,7 +22,7 @@ WeAct用ソケットは外周60穴。基板1枚あたりの工場実装は裏面
 | BOM | [JLCPCB実装部品表](../pcb/manufacturing/JLCPCB-BOM.csv) |
 | CPL | [工場実装CPL](../pcb/manufacturing/JLCPCB-CPL.csv) |
 
-100 × 100 mm、FR-4、2層、1.6 mm、1 oz、緑／白シルク、有鉛HASL。手はんだの秋月抵抗24点は工場BOM・CPL・裏面ステンシルの対象外。D7・D8は帯側が1番（K）。工場プレビューの照合には底面から見た配置を使う。[裏面配置図](PCB-back.png)・[照合結果](verification/Rev1-BOM-check.md)
+100 × 100 mm、FR-4、2層、1.6 mm、1 oz、緑／白シルク、有鉛HASL。手はんだの秋月抵抗24点は工場BOM・CPL・裏面ステンシルの対象外。D7・D8は帯側が1番（K）。工場プレビューの照合には底面から見た配置を使う。[裏面配置図](PCB-back.png)・[発注記録](Order-2026-11-30.md)
 
 再出力時は基板の作業コピーで、工場BOMに含まれない部品のパッドから B.Paste を外し、シルクからレジスト開口を除いてプロットする。現行ZIPは工場実装74点・裏面ペースト166開口をBOM、CPL、基板のパッド中心と照合済み。JLCDFMが指摘したR67・R68のビア近接は、現行ZIPで修正した。DRC違反・未配線・回路図との不一致は各0件。2026年11月30日にPS2の専用外形、C32の追加、TP12の移動とSW1・SW2の交換を反映して再出力した。その後、R68ビア・C13電源配線とTPの開口・シルクを修正し、最終ZIPで再解析済み（SMTのDanger・Warning 0、PCB側の残存指摘は個別評価済み）。[最終レポート](verification/JLCDFM-2026-11-30-after-fix.pdf)。microSDの実カード動作は試作機で確認する。[発注前レビュー](Pre_Order_Review.md)
 
