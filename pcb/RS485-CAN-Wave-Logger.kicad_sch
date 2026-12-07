@@ -365,4 +365,11 @@
 (wire (pts (xy 308.61 218.44) (xy 320.04 218.44)) (stroke (width 0) (type default)) (uuid 4af4c92f-b5e6-4948-91bc-b00e9ee7fc7e))
 (label "SD_DAT2" (at 320.04 218.44 0) (effects (font (size 1 1)) (justify left bottom)) (uuid e80a73ff-2237-47c4-8ebe-1be82fa12c67))
 (text "Use the microSD supply (WeAct P3.5 VDD33). DAT3 uses WeAct R11 (100k)." (at 250.19 224.79 0) (effects (font (size 1.25 1.25)) (justify left top)) (uuid 05b2ee8c-f8f7-4fab-a89e-2104ae8947fd))
+
+	(polyline (pts (xy 290 35) (xy 290 111)) (stroke (width 0.20) (type solid) (color 109 137 148 1)) (fill (type none)) (uuid "602848a1-9e27-4cde-9a1a-c8ba1017f292"))
+	(polyline (pts (xy 155 112) (xy 289 112)) (stroke (width 0.20) (type solid) (color 109 137 148 1)) (fill (type none)) (uuid "a894f3f3-d70b-468e-ae7a-210e0c9e0272"))
+	(polyline (pts (xy 250 165) (xy 404 165)) (stroke (width 0.20) (type solid) (color 109 137 148 1)) (fill (type none)) (uuid "99a32af1-9000-4164-95a9-280b5bb3d4dc"))
+	(polyline (pts (xy 123.08000 66.68000) (xy 123.08000 67.95000) (xy 121.81000 67.95000) (xy 123.08000 69.22000) (xy 124.35000 67.95000) (xy 123.08000 67.95000)) (stroke (width 0.20) (type solid) (color 132 0 0 1)) (fill (type none)) (uuid "72e36335-73e0-4d5a-b380-826cf3026353"))
+	(polyline (pts (xy 378.38000 59.81000) (xy 378.38000 61.08000) (xy 377.11000 61.08000) (xy 378.38000 62.35000) (xy 379.65000 61.08000) (xy 378.38000 61.08000)) (stroke (width 0.20) (type solid) (color 132 0 0 1)) (fill (type none)) (uuid "6535c868-42f6-4be5-929e-b1b5ec51efbd"))
+	(polyline (pts (xy 378.38000 87.81000) (xy 378.38000 89.08000) (xy 377.11000 89.08000) (xy 378.38000 90.35000) (xy 379.65000 89.08000) (xy 378.38000 89.08000)) (stroke (width 0.20) (type solid) (color 132 0 0 1)) (fill (type none)) (uuid "705ba28a-e2b5-4f49-a000-5d02d8375938"))
 )
