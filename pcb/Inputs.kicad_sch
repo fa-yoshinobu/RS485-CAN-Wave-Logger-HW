@@ -1,6 +1,6 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid 26bee1cf-c301-42bb-9bfa-f329ea3a9939)
 (paper "A3")
-(title_block (title "Bus Inputs and Waveform") (rev "1") (date "2026-11-30") (comment 1 "Designed by FA Labo"))
+(title_block (title "RS-485/CAN Wave Logger | Bus Inputs and Waveform") (rev "1") (date "2026-11-30") (comment 1 "Designed by FA Labo") (comment 2 "100 x 100 mm carrier / RS-422/485 and isolated CAN"))
 (lib_symbols
 	(symbol "Device:D_Schottky"
 		(pin_numbers
