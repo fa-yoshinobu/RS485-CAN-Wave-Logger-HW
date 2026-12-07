@@ -1,0 +1,26 @@
+{
+  "pcb_sha256_unchanged": "2f903884c67abe7014ca94125060217e9c8e7c2097f958f7a79373c9ba924f6e",
+  "board_items_checked": 120,
+  "case_parts_checked": [
+    "Tray",
+    "Lid"
+  ],
+  "tft_lid_intersection_before_mm3": 2.633358,
+  "tft_lid_intersection_before_bounds_mm": [
+    11.1489,
+    0.45,
+    23.6,
+    71.2511,
+    43.25,
+    23.795
+  ],
+  "tft_lid_intersection_after_mm3": 0.0,
+  "tft_lid_minimum_clearance_mm": 0.6,
+  "other_case_intersections": [],
+  "lid_material_removed_mm3": 75.336854,
+  "combined_step_root_children": [
+    "Wave-Logger-Case-corrected",
+    "current-pcba 1"
+  ],
+  "combined_step_sha256": "173035012d538dad975f648fef7204afa704b40796c1e81f32d14a35b964fb48"
+}
