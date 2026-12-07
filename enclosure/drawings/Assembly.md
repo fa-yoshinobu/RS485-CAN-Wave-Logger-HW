@@ -2,7 +2,7 @@
 
 100 × 100 mmのキャリア用。ケース本体の外形は121.1 × 110 × 30.4 mm。つまみ・ねじ頭・ゴム足は別。基板は四隅のボスに、ふたは基板の外側にある4本のM3熱圧入インサートに固定する。
 
-[ケース3D（GitHubブラウザー表示）](../3d-models/Case_Browser.stl) · [底・蓋の組立STEP](../3d-models/Wave-Logger-Case.step) · [実装基板と液晶支持部品を含む組立STEP](../3d-models/Wave-Logger-Assembly.step) · [編集用SolidCraftモデル](../3d-models/Wave-Logger-Case.sc) · [底の印刷STL](../print/Wave-Logger-Tray.stl) · [蓋の印刷STL](../print/Wave-Logger-Lid.stl)
+[底・蓋の組立STEP](../3d-models/Wave-Logger-Case.step) · [実装基板を含む組立STEP](../3d-models/RS485-CAN-Wave-Logger-Case-Assembly.step) · [編集用SolidCraftモデル](../3d-models/Wave-Logger-Case.sc) · [底の印刷STL](../print/Wave-Logger-Tray.stl) · [蓋の印刷STL](../print/Wave-Logger-Lid.stl)
 
 ![組立時の外観と底面のDIP操作窓](Case-and-DIP.png)
 
@@ -13,7 +13,7 @@
 | J6・絶縁CAN | V+、CAN_H、SHIELD（基板内は未接続）、CAN_L、V− |
 | J1・RS-422/485 | GND、CH2−、CH2+、CH1−、CH1+ |
 
-J1・J6は5極の DEGSON 2EDGRC-5.08-05P ヘッダーと 2EDGK-5.08-05P プラグを使用する。背面開口からプラグを差し込む。信号名は基板表面に印刷してあり、プラグを挿したまま背面側からふたの窓を見下ろして読める。窓は各29 × 4.1 mmで、信号名の行（基板のy = 7.6〜11.7 mm）だけを開け、ヘッダーとプラグの上は塞いである。信号名は各ピンと5.08 mm間隔で揃えてある。[組立3Dの背面拡大図](Terminal-Silkscreen-3D.png)
+J1・J6は5極の DEGSON 2EDGRC-5.08-05P ヘッダーと 2EDGK-5.08-05P プラグを使用する。背面開口からプラグを差し込む。信号名は基板表面に印刷してあり、プラグを挿したまま背面側からふたの窓を見下ろして読める。窓は各29 × 4.1 mmで、信号名の行（基板のy = 7.6〜11.7 mm）だけを開け、ヘッダーとプラグの上は塞いである。信号名は各ピンと5.08 mm間隔で揃えてある。[背面の差込口、確認窓と信号名](Terminal-Silkscreen-3D.png)
 
 J1に隣接する基板固定穴H1には頭径4.5 mm以下のM3 × 6を使用する。[小頭ねじの寸法例](https://static.nbk1560.com/products/specialscrew/nedzicom/spacesaving/SLH-SD/SLH-M3-SD/SLH-M3-6-SD/)
 
