@@ -95,7 +95,7 @@
 		(layer "F.SilkS")
 		(uuid "19688e8d-d11b-4500-bb73-893024e2dd22")
 	)
-	(pad "1" thru_hole circle
+	(pad "1" thru_hole rect
 		(at 2.54 0)
 		(size 1.7 1.7)
 		(drill 1.2)

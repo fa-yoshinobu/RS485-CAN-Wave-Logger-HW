@@ -1,4 +1,4 @@
-bea1328d11f5aeda6a945415d41db27d9b921b23eafaf3ddac75d693c3dffd9e  pcb/RS485-CAN-Wave-Logger.kicad_pcb
+0c15485c8380076c2f6da5d2b13cd3614c6f75dc5e361f89f808ac603fbc9e10  pcb/RS485-CAN-Wave-Logger.kicad_pcb
 6689bd16edfd347b88d37ef8f320063abcf610ecc2448ce706c1f89f0714ebdf  pcb/DC_Power.kicad_sch
 5db841ca9171594757e5d6fb72977e6b02c447b3d59808696f3fdfea7c97df00  pcb/Inputs.kicad_sch
 cdf556e6d261bc0fcdf3fba15dee484062671726c33ab3759be6011770af60d7  pcb/RS485-CAN-Wave-Logger.kicad_sch
