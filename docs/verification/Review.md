@@ -20,14 +20,14 @@ Rev.1の初回発注前レビュー。2026年11月30日に、J1・J6のプラグ
 
 PCB DFMの残存指摘は形状・被覆・ネットを照合して個別評価済み。ユーザーの発注判断に従い、H1とJ1の機構公差、WeActソケット付近の手はんだ作業性、スイッチ窓の操作性は試作品で確認する。PS2・TP12とスイッチ定格への対応は反映済み。
 
-- **CAN側電源PS2をMINMAX M78AR05-1（入力6.5～32 V、1秒間のサージ34 V）に交換した。** 従来のBP5293-50は入力の上限が26 Vで、DeviceNetのV+（最大25 V）に対して余裕がなかった。PS2の入力に47 µF・50 Vの電解コンデンサC32を追加し、入力過渡への対策とした。ただし活線挿入対応は未検証。ピン配置は1番+Vin、2番GND、3番+Voutで、従来品と同じ。[製造・部品手配](Manufacturing.md)
-- **追加修正後のZIPをJLCDFMで再検査済み。** R68近傍ビア、C13近傍電源配線、TP1～TP12の開口・シルクを修正。ランド間隔と開口対配線の警告は解消。工場23品種74部品のSMT DFMは全項目Danger・Warning 0。残るPCB指摘の理由と手はんだ制約を記録した。[最終解析PDF](verification/Rev1/JLCDFM-2026-11-30-after-fix.pdf)・[個別評価](verification/Rev1/Rev1-DFM.md)
+- **CAN側電源PS2をMINMAX M78AR05-1（入力6.5～32 V、1秒間のサージ34 V）に交換した。** 従来のBP5293-50は入力の上限が26 Vで、DeviceNetのV+（最大25 V）に対して余裕がなかった。PS2の入力に47 µF・50 Vの電解コンデンサC32を追加し、入力過渡への対策とした。ただし活線挿入対応は未検証。ピン配置は1番+Vin、2番GND、3番+Voutで、従来品と同じ。[製造・部品手配](../Manufacturing.md)
+- **追加修正後のZIPをJLCDFMで再検査済み。** R68近傍ビア、C13近傍電源配線、TP1～TP12の開口・シルクを修正。ランド間隔と開口対配線の警告は解消。工場23品種74部品のSMT DFMは全項目Danger・Warning 0。残るPCB指摘の理由と手はんだ制約を記録した。[最終解析PDF](Rev1/JLCDFM-2026-11-30-after-fix.pdf)・[個別評価](Rev1/Rev1-DFM.md)
 - **microSDのCMD・DAT0～2用の外付け47 kΩは反映済み。** R66～R69はWeAct P3.5のVDD33へ接続した。DAT3はWeAct V1.1上のR11（100 kΩ）を使う。
 
 ## 確認済みの範囲
 
-- ベタ再充填後のDRC違反・未配線・回路図との不一致は各0件。[DRC記録](verification/Rev1/RS485-CAN-Wave-Logger-Rev1-DRC.rpt)
-- ERCはエラー0件、警告608件。内訳は接続点のグリッド外485件とライブラリ参照123件。[ERC記録](verification/Rev1/RS485-CAN-Wave-Logger-Rev1-ERC.rpt)
+- ベタ再充填後のDRC違反・未配線・回路図との不一致は各0件。[DRC記録](Rev1/RS485-CAN-Wave-Logger-Rev1-DRC.rpt)
+- ERCはエラー0件、警告608件。内訳は接続点のグリッド外485件とライブラリ参照123件。[ERC記録](Rev1/RS485-CAN-Wave-Logger-Rev1-ERC.rpt)
 - 現行Gerber ZIPのSHA-256は `e18c216351eec436a51815788712d3910572e01e5ad4412d195f7eb928c23a14`。11月29日版からC32を追加し、今回TP12の銅箔・レジストとPS2・SW1・SW2のシルクを更新した。さらにR68ビア・C13電源分岐とテストポイントの開口・シルクを修正した。外形と非めっき穴は変わらない。C32追加時の変更は次のとおり。
   - C32のランド、穴、レジスト開口、シルク
   - C32の+側からCAN_VINへつなぐ裏面の配線（幅0.5 mm、1.57 mm）
@@ -42,8 +42,8 @@ PCB DFMの残存指摘は形状・被覆・ネットを照合して個別評価�
 - **H1のねじ頭とJ1の間隔。** 頭径4.5 mmのM3ねじとJ1本体の設計上のすきまは0.27 mm。DEGSON 2EDGRCの外形はフットプリントの値で、メーカー図面とは照合していない。実物でねじが干渉しないことを確認する。
 - **PS2本体の張り出し。** M78AR05-1のメーカー寸法図（2020/12/08 Rev.1、3ページ）に合わせて専用フットプリントと外形STEPを作成した。PS2のピンと穴位置は維持し、本体範囲は公称 x=46.34～57.84、y=15.60～23.15 mm。TP12を (48.30, 23.20) mm から (60.00, 22.10) mm に移し、CAN_5Vの枝配線を引き直した。φ1.50 mmランドと本体の公称すきまは1.41 mm。外形を0.75 mm広げたコートヤードとのすきまも0.66 mmある。絶縁帯とmicroSD抜き差し領域には入らない。 [メーカー寸法図](https://www.minmaxpower.com/storage/media/pdf/M78AR-1_Datasheet.pdf#page=3)
 - **SW1・SW2は非操作時100 mAの部品へ変更済み。** SW1はECE EHS104LD、SW2はEHS102LDへ変更した。メーカーの接点定格は非操作時100 mA、開閉時24 VDC・25 mA。設定変更は本体電源・USB・測定線・CAN側電源をすべて外して行う。内蔵終端は切り離した試験回線で使用し、RS各線−7～+12 V、差動電圧の絶対値6 V以下を条件とする。抵抗の−1%公差を含む接点電流の保守的上限はSW1が90.91 mA、SW2が50.09 mA。故障・誤配線時の過電流を保護する定格ではない。 [ECEメーカー資料](https://akizukidenshi.com/goodsaffix/ehs.pdf)
-- WeActモジュール上のP5は偶数側4ピンだけにL型ヘッダーを取り付け、SWD書き込みを確認する。2番GND、4番SWCLK、6番SWDIO、8番VTref。奇数側の3番（PA10、UART RX）はU3出力と直結している。リセット接続が必要になった場合は7番（NRST）を追加する。[手はんだ部品表](../manufacturing/Rev1/RS485-CAN-Wave-Logger-Rev1-Hand-BOM.csv)・[SWDの接続手順](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-FW/blob/main/docs/validation/Bringup.md)
-- WeActソケットの手はんだ時は、R66横の最小ランド間隔0.239 mmでこて先とはんだの広がりを確認する。microSDは実カードで認識、再初期化、連続記録を確認する。[製造性解析](verification/Rev1/Rev1-DFM.md)
+- WeActモジュール上のP5は偶数側4ピンだけにL型ヘッダーを取り付け、SWD書き込みを確認する。2番GND、4番SWCLK、6番SWDIO、8番VTref。奇数側の3番（PA10、UART RX）はU3出力と直結している。リセット接続が必要になった場合は7番（NRST）を追加する。[手はんだ部品表](../../manufacturing/Rev1/RS485-CAN-Wave-Logger-Rev1-Hand-BOM.csv)・[SWDの接続手順](https://github.com/fa-yoshinobu/RS422-485-Wave-Logger-FW/blob/main/docs/validation/Bringup.md)
+- WeActソケットの手はんだ時は、R66横の最小ランド間隔0.239 mmでこて先とはんだの広がりを確認する。microSDは実カードで認識、再初期化、連続記録を確認する。[製造性解析](Rev1/Rev1-DFM.md)
 
 ## Rev2の作業で見つけたこと
 
@@ -61,4 +61,4 @@ PCB DFMの残存指摘は形状・被覆・ネットを照合して個別評価�
 - J6の3番（SHIELD）は基板内で未接続。シールドの接地はDeviceNet幹線の電源側で行う。
 - 12 V入力とUSBを同時に接続した状態は想定していない。USBで設定する前に、ACアダプターと測定対象を外す。
 
-[RS-232C Tap Loggerの発注前レビュー](https://github.com/fa-yoshinobu/RS232C-Tap-Logger-HW/blob/main/docs/Review.md)
+[RS-232C Tap Loggerの発注前レビュー](https://github.com/fa-yoshinobu/RS232C-Tap-Logger-HW/blob/main/docs/verification/Review.md)

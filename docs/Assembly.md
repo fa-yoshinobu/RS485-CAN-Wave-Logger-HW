@@ -8,7 +8,7 @@
 
 | 箇所 | 問題 | 対応 |
 | --- | --- | --- |
-| ケースのふた | 液晶のつまみが、ふたの穴の中心から約1.8 mmずれている可能性がある。モデルどうしを重ねると、つまみと穴の縁が約0.95 mm当たる | **ふたを印刷する前に**、液晶基板の端からつまみの軸の中心までを縦横2方向測る。ずれていればふたの穴を直す。[根拠](Review.md#rev2の作業で見つけたこと) |
+| ケースのふた | 液晶のつまみが、ふたの穴の中心から約1.8 mmずれている可能性がある。モデルどうしを重ねると、つまみと穴の縁が約0.95 mm当たる | **ふたを印刷する前に**、液晶基板の端からつまみの軸の中心までを縦横2方向測る。ずれていればふたの穴を直す。[根拠](verification/Review.md#rev2の作業で見つけたこと) |
 | H1のねじ | 頭径4.5 mmでも、J1の端子台との設計上のすきまは0.27 mmしかない | H1だけ、頭径4.5 mm以下のM3×6を使う。端子台に当たらないことを仮組みで確かめる |
 | 裏面シルクのSW2 | `SW2-1 ON: CAN 121Ω` の `Ω` が別の文字で印刷される | 121 Ωと読む。電気的な影響はない。Rev.2では直した |
 
@@ -37,4 +37,4 @@
 - microSDの認識・連続記録、SW1・SW2の操作のしやすさ、Groveのラッチの外しやすさ。
 - PS1・PS2の温度（ふたを閉め、液晶・記録・CANを動かした状態）。
 
-[組立手順](../enclosure/drawings/Assembly.md)・[手はんだ実装図](../enclosure/drawings/RS485-CAN-Wave-Logger-Rev1-Hand-Solder-Assembly.pdf)・[手はんだ部品表](../manufacturing/Rev1/RS485-CAN-Wave-Logger-Rev1-Hand-BOM.csv)・[既知の制約](Review.md#既知の制約)
+[組立手順](../case/README.md)・[手はんだ実装図](../case/drawings/RS485-CAN-Wave-Logger-Rev1-Hand-Solder-Assembly.pdf)・[手はんだ部品表](../manufacturing/Rev1/RS485-CAN-Wave-Logger-Rev1-Hand-BOM.csv)・[既知の制約](verification/Review.md#既知の制約)

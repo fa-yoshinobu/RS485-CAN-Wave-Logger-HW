@@ -17,11 +17,11 @@ AGENTS.md          このルール
 pcb/               現行Revのプロジェクト一式（RS485-CAN-Wave-Logger.kicad_pro/.kicad_sch/.kicad_pcb、子シート、
                    Tap.kicad_sym、Tap.pretty/、3d-models/）
 manufacturing/     Rev<n>/ ごとの入稿一式。発注済みの版は変更しない
-docs/              Design.md（設計）・Manufacturing.md（製造・部品手配）・Review.md（発注前レビュー・残課題）・Assembly-Notes.md（Rev1の組み立てで問題になる箇所）
+docs/              Design.md（設計）・Manufacturing.md（製造・部品手配）・Assembly.md（Rev1の組み立てで問題になる箇所）
   design/          回路図PDF、基板の配置図・配線図
   wiring/          接続ガイド（Wiring-*.md）と配線図
-  verification/    DRC・ERC・DFMなどの検査記録（Rev<n>/ ごと）
-enclosure/         3d-models/（STEP）・drawings/（組立図・寸法）・print/（印刷用STL）・viewer/（3Dビューア）
+  verification/    DRC・ERC・DFMなどの検査記録、Review.md（発注記録とレビュー）（Rev<n>/ ごと）
+case/         3d-models/（STEP）・drawings/（組立図・寸法）・print/（印刷用STL）・viewer/（3Dビューア）
 scripts/           出力・検査スクリプト
 ```
 
@@ -45,5 +45,5 @@ scripts/           出力・検査スクリプト
 - 出力：`scripts/export_fabrication.py`（KiCad付属のPythonで実行。出力先は表題欄のRevの `manufacturing/Rev<n>/` と `docs/verification/Rev<n>/`。発注済みの版には書き込まない。ERCエラー・DRC違反があれば出力しない。BOM・CPLは手で管理し、スクリプトが基板と照合する）
 - 再出力したら、入稿ZIP・BOM・CPLのSHA-256を文書に記録し、変更した層だけが変わったことを前の出力と比べて確認する。シルクを変えたらJLCDFMで再確認する。
 - 基板画像はリポジトリのルートで `python scripts/render_images.py` を実行して再生成する。KiCad 10とChromeを使用し、層順・ミラー・寸法はスクリプト内で指定する。
-- ブラウザー用3Dビューア（`enclosure/viewer/index.html`）のモデルは、`python scripts/build_viewer_models.py` で再生成する。STEPの変換には `cadquery-ocp`、基板の変換にはKiCad 10の `kicad-cli` を使う。
+- ブラウザー用3Dビューア（`case/viewer/index.html`）のモデルは、`python scripts/build_viewer_models.py` で再生成する。STEPの変換には `cadquery-ocp`、基板の変換にはKiCad 10の `kicad-cli` を使う。
 - 手はんだ実装図は `python -m pip install reportlab` の後、`python scripts/render_hand_solder.py` で再生成する。現行PCBと `manufacturing/Rev<n>/` の手はんだBOMを参照し（Rev2はBOMを作るまで実行できない）、KiCad 10付属PythonとChromeで基板図を出力する。

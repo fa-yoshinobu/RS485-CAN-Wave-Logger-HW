@@ -6,7 +6,7 @@ RS-422と2線・4線式RS-485の通信と差動波形、絶縁CAN（DeviceNet対
 
 | 版 | 状態 | データ |
 | --- | --- | --- |
-| Rev.1 | 2026-11-30に[試作発注済み](docs/Review.md)。実物は未組み立て（2026-12-23時点） | [入稿一式](manufacturing/Rev1/)・タグ `rev1-order-20261130` |
+| Rev.1 | 2026-11-30に[試作発注済み](docs/verification/Review.md)。実物は未組み立て（2026-12-23時点） | [入稿一式](manufacturing/Rev1/)・タグ `rev1-order-20261130` |
 | Rev.2 | **作業中・未発注。** 製造データは未出力 | [KiCadデータ](pcb/)・[回路図PDF](docs/design/RS485-CAN-Wave-Logger-Rev2-Schematic.pdf) |
 
 **Rev.2でRev.1から変えたこと**（回路の接続・定数・部品、部品配置、配線・外形・穴は同じ）
@@ -16,7 +16,7 @@ RS-422と2線・4線式RS-485の通信と差動波形、絶縁CAN（DeviceNet対
 - PS1・PS2の1番ランドを角にし、部品の向きが分かるようにした。
 - 液晶とC26の3Dモデルを更新し、重複していたモデルと使っていない部品データを消した。
 
-変更の詳細と検査結果は[設計資料](docs/Design.md#2026-12-23-回路図の整形rev2)にあります。Rev.1の[既知の制約と残課題](docs/Review.md#既知の制約)は、Rev.2でも未対応です。
+変更の詳細と検査結果は[設計資料](docs/Design.md#2026-12-23-回路図の整形rev2)にあります。Rev.1の[既知の制約と残課題](docs/verification/Review.md#既知の制約)は、Rev.2でも未対応です。
 
 Rev.1は裏面74点を工場実装し、挿入部品と抵抗24点などを手はんだする構成です。波形記録の性能、ケースへの実装、手はんだ作業性などは試作機で確認します。スイッチ設定とJ6の接続は無通電で行います。
 
@@ -26,17 +26,17 @@ Rev.1は裏面74点を工場実装し、挿入部品と抵抗24点などを手�
 
 各ガイドには受信、差動波形の測定、専用回線での試験送信の結線例があります。背面の端子台は、電線差込口を正面にして電源ジャックが左に見える向きで確認します。[端子番号と信号名の対応図](docs/wiring/Rear-Terminals.png)
 
-J1・J6はDEGSONのプラグ式端子台です。信号名は基板表面に印刷してあり、プラグを挿したままふたの窓から読めます。[組立手順](enclosure/drawings/Assembly.md)
+J1・J6はDEGSONのプラグ式端子台です。信号名は基板表面に印刷してあり、プラグを挿したままふたの窓から読めます。[組立手順](case/README.md)
 
 ## 設計・製造資料
 
 | 目的 | 資料 |
 | --- | --- |
 | 回路を確認する | [回路図PDF（Rev.2、回路はRev.1と同じ）](docs/design/RS485-CAN-Wave-Logger-Rev2-Schematic.pdf)・[発注時の回路図PDF（Rev.1）](docs/design/RS485-CAN-Wave-Logger-Rev1-Schematic.pdf)・[KiCadデータ](pcb/) |
-| 設計と寸法を確認する | [基板配置・取付寸法](docs/Design.md)・[両面の配線図PDF（Rev.1）](docs/design/Rev1-copper.pdf)・[ケース組立](enclosure/drawings/Assembly.md) |
-| 残課題と使用条件を確認する | [発注前レビューと既知の制約](docs/Review.md) |
-| **Rev.1を組み立てる前に読む** | **[組み立てで問題になる箇所](docs/Assembly-Notes.md)** |
-| Rev.1の手はんだ部品を用意する | [手はんだ部品表](manufacturing/Rev1/RS485-CAN-Wave-Logger-Rev1-Hand-BOM.csv)（ソケットに装着するマイコンと液晶も記載）・[手はんだ実装図](enclosure/drawings/RS485-CAN-Wave-Logger-Rev1-Hand-Solder-Assembly.pdf) |
+| 設計と寸法を確認する | [基板配置・取付寸法](docs/Design.md)・[両面の配線図PDF（Rev.1）](docs/design/Rev1-copper.pdf)・[ケース組立](case/README.md) |
+| 残課題と使用条件を確認する | [発注前レビューと既知の制約](docs/verification/Review.md) |
+| **Rev.1を組み立てる前に読む** | **[組み立てで問題になる箇所](docs/Assembly.md)** |
+| Rev.1の手はんだ部品を用意する | [手はんだ部品表](manufacturing/Rev1/RS485-CAN-Wave-Logger-Rev1-Hand-BOM.csv)（ソケットに装着するマイコンと液晶も記載）・[手はんだ実装図](case/drawings/RS485-CAN-Wave-Logger-Rev1-Hand-Solder-Assembly.pdf) |
 | Rev.1の入稿内容を確認する | [入稿ファイルと発注条件](docs/Manufacturing.md#入稿ファイル)・[JLCPCB実装部品表](manufacturing/Rev1/RS485-CAN-Wave-Logger-Rev1-PCBA-BOM.csv) |
 | 検証結果を確認する | [検証記録の一覧](docs/verification/README.md)・[Rev.1の製造性検証](docs/verification/Rev1/Rev1-DFM.md) |
 
@@ -46,7 +46,7 @@ J1・J6はDEGSONのプラグ式端子台です。信号名は基板表面に印�
 
 | 表面（操作側）の実装3D図 | 裏面（工場実装側）の実装3D図 |
 | --- | --- |
-| [![Wave Logger Rev.2の表面3D図](enclosure/drawings/PCBA_Front.png)](enclosure/drawings/PCBA_Front.png) | [![Wave Logger Rev.2の裏面3D図](enclosure/drawings/PCBA_Back.png)](enclosure/drawings/PCBA_Back.png) |
+| [![Wave Logger Rev.2の表面3D図](case/drawings/PCBA_Front.png)](case/drawings/PCBA_Front.png) | [![Wave Logger Rev.2の裏面3D図](case/drawings/PCBA_Back.png)](case/drawings/PCBA_Back.png) |
 
 | 表面の配線（F.Cu） | 裏面の配線（B.Cu） |
 | --- | --- |
@@ -73,18 +73,18 @@ J1・J6はDEGSONのプラグ式端子台です。信号名は基板表面に印�
 
 ## 3Dプリント用ケース
 
-[![Wave Logger Rev.1のケース外観](enclosure/drawings/Case_Exterior.png)](enclosure/drawings/Case_Exterior.png)
+[![Wave Logger Rev.1のケース外観](case/drawings/Case_Exterior.png)](case/drawings/Case_Exterior.png)
 
 ふたはM3の熱圧入インサートとM3×6 mmねじ各4個で固定します。組立手順で、液晶の支持部品、背面端子の結線順、底面のDIPスイッチの向きを確認できます。
 
-**ふたを印刷する前に、液晶基板のつまみの位置を現物で測ってください。** 更新した液晶モデルのつまみは、ふたの穴の中心から約1.8 mmずれています。[詳細](docs/Review.md#rev2の作業で見つけたこと)
+**ふたを印刷する前に、液晶基板のつまみの位置を現物で測ってください。** 更新した液晶モデルのつまみは、ふたの穴の中心から約1.8 mmずれています。[詳細](docs/verification/Review.md#rev2の作業で見つけたこと)
 
-[ケースSTEP](enclosure/3d-models/Wave-Logger-Case.step)・[編集用SolidCraftモデル](enclosure/3d-models/Wave-Logger-Case.sc)・[底STL](enclosure/print/Wave-Logger-Tray.stl)・[ふたSTL](enclosure/print/Wave-Logger-Lid.stl)・[組立手順とスイッチ・LEDの位置](enclosure/drawings/Assembly.md)・[基板を含む組立STEP](enclosure/3d-models/RS485-CAN-Wave-Logger-Case-Assembly.step)
+[ケースSTEP](case/3d-models/Wave-Logger-Case.step)・[編集用SolidCraftモデル](case/3d-models/Wave-Logger-Case.sc)・[底STL](case/print/Wave-Logger-Tray.stl)・[ふたSTL](case/print/Wave-Logger-Lid.stl)・[組立手順とスイッチ・LEDの位置](case/README.md)・[基板を含む組立STEP](case/3d-models/RS485-CAN-Wave-Logger-Case-Assembly.step)
 
 ## ライセンス
 
 本プロジェクトのオリジナルのハードウェア設計を **CERN Open Hardware Licence Version 2 – Weakly Reciprocal（`CERN-OHL-W-2.0`）** で公開します。[ライセンス全文](LICENSE)
 
-対象は、KiCadの回路図・基板・プロジェクトとプロジェクト独自のライブラリ、編集用ケースモデル、独自の部品モデル、およびこれらに対応する製造・組立データのうち本プロジェクトが権利を持つ部分です。編集用ソースと製造・組立に必要な情報は、このリポジトリの [KiCadデータ](pcb/)・[ケースデータ](enclosure/)・[製造資料](docs/Manufacturing.md) にあります。[Source Location](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW)
+対象は、KiCadの回路図・基板・プロジェクトとプロジェクト独自のライブラリ、編集用ケースモデル、独自の部品モデル、およびこれらに対応する製造・組立データのうち本プロジェクトが権利を持つ部分です。編集用ソースと製造・組立に必要な情報は、このリポジトリの [KiCadデータ](pcb/)・[ケースデータ](case/)・[製造資料](docs/Manufacturing.md) にあります。[Source Location](https://github.com/fa-yoshinobu/RS485-CAN-Wave-Logger-HW)
 
 第三者のデータには各権利者の利用条件が適用されます。KiCad標準ライブラリにはKiCadのライセンスが適用されます。[KiCadライブラリのライセンス](https://www.kicad.org/libraries/license/)

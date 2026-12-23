@@ -23,4 +23,4 @@
 
 根拠： [シルク・穴の全数照合CSV](JLCDFM-2026-11-30-silk-hole-audit.csv)、[レジスト照合CSV](JLCDFM-2026-11-30-mask-audit.csv)、[PTH―SMD近接CSV](JLCDFM-2026-11-30-pth-smd-audit.csv)、[同ネットランド―配線CSV](JLCDFM-2026-11-30-pad-track-audit.csv)。ローカル形状はKiCadポリゴンおよびGerber/Excellonを幾何演算して照合（円弧近似約0.001 mm、マスク比較の許容0.002 mm）。加工条件は[JLCPCB公式能力表](https://jlcpcb.com/capabilities/pcb-capabilities)を2026-11-30に参照。
 
-H1―J1の機構公差、WeActソケット付近の手はんだ作業性、スイッチ窓の操作性は試作品で確認する。活線挿入と実カード動作は引き続き未検証。[試作発注記録](../../Review.md)
+H1―J1の機構公差、WeActソケット付近の手はんだ作業性、スイッチ窓の操作性は試作品で確認する。活線挿入と実カード動作は引き続き未検証。[試作発注記録](../Review.md)

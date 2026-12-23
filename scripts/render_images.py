@@ -22,8 +22,8 @@ IMAGES = (
     ("docs/design/PCB_Routing_Back.png", 1600, 1600, "B.Cu,Edge.Cuts", "--mirror"),
     ("docs/design/PCB_Placement_Front.png", 1730, 1730, "F.Silkscreen,F.Fab,Edge.Cuts", "--black-and-white"),
     ("docs/design/PCB_Placement_Back.png", 1730, 1730, "B.Silkscreen,B.Fab,Edge.Cuts", "--mirror", "--black-and-white"),
-    ("enclosure/drawings/PCBA_Front.png", 1376, 1376, "top"),
-    ("enclosure/drawings/PCBA_Back.png", 1376, 1376, "bottom"),
+    ("case/drawings/PCBA_Front.png", 1376, 1376, "top"),
+    ("case/drawings/PCBA_Back.png", 1376, 1376, "bottom"),
 )
 
 
