@@ -266,7 +266,7 @@
 		(remove_unused_layers no)
 		(uuid "95784cb2-9d23-4a9e-8344-812668ae40cb")
 	)
-	(model "${KIPRJMOD}/Tap.pretty/GROVE_110990037_ENVELOPE.step"
+	(model "${KIPRJMOD}/3d-models/Seeed_Grove_1125R.step"
 		(offset
 			(xyz 0 0 0)
 		)

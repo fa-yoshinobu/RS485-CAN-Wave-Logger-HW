@@ -5,8 +5,10 @@ Windows: & 'C:/Program Files/KiCad/10.0/bin/python.exe' scripts/export_fabricati
 Stops before writing anything if ERC has errors or DRC (with schematic parity) reports
 violations, unconnected items or parity differences. The PCBA BOM and CPL are maintained by
 hand (the CPL carries JLCPCB rotation offsets); this script checks them against the board.
-Outputs: pcb/manufacturing/<project>-Rev<n>-Gerber.zip and
-docs/verification/<project>-Rev<n>-{DRC.json,ERC.rpt,validation.txt}.
+Outputs: manufacturing/Rev<n>/<project>-Rev<n>-Gerber.zip and
+docs/verification/Rev<n>/<project>-Rev<n>-{DRC.json,ERC.rpt,validation.txt}.
+<n> comes from the board title block; put the BOM and CPL of that Rev in manufacturing/Rev<n>/ first.
+The ordered manufacturing/Rev1/ is an archive: this script refuses to write there.
 """
 import argparse, csv, hashlib, json, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
@@ -21,8 +23,7 @@ PCB_DIR = ROOT / "pcb"
 PROJECT = next(PCB_DIR.glob("*.kicad_pro")).stem
 BOARD = PCB_DIR / f"{PROJECT}.kicad_pcb"
 SCH = PCB_DIR / f"{PROJECT}.kicad_sch"
-MFG = PCB_DIR / "manufacturing"
-REPORTS = ROOT / "docs" / "verification"
+ORDERED = {"1"}  # Revs already ordered; their files must never change
 
 
 def check(ok, msg):
@@ -51,7 +52,10 @@ def main():
     args = ap.parse_args()
     board = k.LoadBoard(str(BOARD))
     rev = board.GetTitleBlock().GetRevision().strip()
+    check(rev not in ORDERED, f"Rev{rev} is already ordered; raise the Rev in the title blocks first")
     label = f"{PROJECT}-Rev{rev}"
+    MFG = ROOT / "manufacturing" / f"Rev{rev}"
+    REPORTS = ROOT / "docs" / "verification" / f"Rev{rev}"
     bom_path, cpl_path = MFG / f"{label}-PCBA-BOM.csv", MFG / f"{label}-PCBA-CPL.csv"
     check(bom_path.exists() and cpl_path.exists(), f"missing {bom_path.name} or {cpl_path.name}")
     sources = [BOARD, SCH, BOARD.with_suffix(".kicad_pro")]
@@ -95,7 +99,7 @@ def main():
 
         # Work copy: paste only on factory-assembled pads, production plot options
         work = tmp / "work"
-        shutil.copytree(PCB_DIR, work, ignore=shutil.ignore_patterns("manufacturing", ".history", "*.lck"))
+        shutil.copytree(PCB_DIR, work, ignore=shutil.ignore_patterns(".history", "*.lck"))
         wb = k.LoadBoard(str(work / BOARD.name))
         for fp in wb.GetFootprints():
             if fp.GetReference() in refs:

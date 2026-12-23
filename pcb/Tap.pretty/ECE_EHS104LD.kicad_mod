@@ -16,5 +16,5 @@
 (pad "6" smd rect (at 0.635 -3.81) (size 0.76 1.27) (layers "F.Cu" "F.Mask"))
 (pad "4" smd rect (at 1.905 3.81) (size 0.76 1.27) (layers "F.Cu" "F.Mask"))
 (pad "5" smd rect (at 1.905 -3.81) (size 0.76 1.27) (layers "F.Cu" "F.Mask"))
-(model "${KIPRJMOD}/3d-models/ECE_EHS104LD_Envelope.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+(model "${KIPRJMOD}/3d-models/ECE_EHS104LD.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

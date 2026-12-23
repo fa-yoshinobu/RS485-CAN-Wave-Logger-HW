@@ -1,4 +1,4 @@
-"""Build the Rev1 hand-solder drawing from the KiCad PCB and Hand-BOM CSV."""
+"""Build the hand-solder drawing of the current Rev from the KiCad PCB and Hand-BOM CSV."""
 import csv
 import json
 import re
@@ -12,10 +12,10 @@ from xml.sax.saxutils import escape
 from render_images import BOARD, KICAD, ROOT, plot_svg, rasterize_svg
 
 PRODUCT = "RS-485/CAN Wave Logger"
-REV = "1"
-DATE = "2026-11-30"
+REV = "2"
+DATE = "2026-12-23"
 STEM = f"{BOARD.stem}-Rev{REV}"
-BOM = ROOT / "pcb" / "manufacturing" / f"{STEM}-Hand-BOM.csv"
+BOM = ROOT / "manufacturing" / f"Rev{REV}" / f"{STEM}-Hand-BOM.csv"
 OUTPUT = ROOT / "enclosure" / "drawings" / f"{STEM}-Hand-Solder-Assembly.pdf"
 BOM_COLUMNS = ("参照番号", "メーカー型番・定数", "数量／台", "設計・取付メモ")
 RESISTORS_100K = "R1 R2 R3 R4 R55 R56 R57 R58".split()

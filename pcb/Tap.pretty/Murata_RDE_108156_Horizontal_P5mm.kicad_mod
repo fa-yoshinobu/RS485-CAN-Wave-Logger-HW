@@ -7,4 +7,4 @@
 (fp_rect (start -1.05 -1.05) (end 11.35 6.05) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
 (pad "1" thru_hole circle (at 0 0) (size 1.5 1.5) (drill 0.9) (layers "*.Cu" "*.Mask"))
 (pad "2" thru_hole circle (at 0 5) (size 1.5 1.5) (drill 0.9) (layers "*.Cu" "*.Mask"))
-(model "${KIPRJMOD}/Tap.pretty/Murata_RDE_108156_Horizontal_P5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))))
+(model "${KIPRJMOD}/3d-models/Murata_RDE_108156_Horizontal_P5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))))

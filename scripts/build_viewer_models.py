@@ -68,8 +68,7 @@ def step_to_glb(step, glb, drop=None):
 def pcb_to_glb(pcb, glb):
     kicad = os.environ.get("KICAD_CLI", r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
     subprocess.run([kicad, "pcb", "export", "glb", "--force", "--subst-models", "--include-silkscreen",
-                    "--include-soldermask", "--include-pads", "-o", str(glb), str(pcb)], check=True,
-                   env={**os.environ, "PCB_RULE_ROOT": os.environ.get("PCB_RULE_ROOT", str(ROOT.parent / "PCB_Rule"))})
+                    "--include-soldermask", "--include-pads", "-o", str(glb), str(pcb)], check=True)
 
 
 def main():

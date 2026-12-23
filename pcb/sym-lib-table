@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Tap") (type "KiCad") (uri "${KIPRJMOD}/Tap.kicad_sym") (options "") (descr "Wave Logger symbols"))
+)

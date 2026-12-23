@@ -1,2 +1,7 @@
 /logs/
 *.kicad_prl
+/pcb/.history/
+/pcb/*-backups/
+/pcb/*.lck
+/pcb/fp-info-cache
+__pycache__/
