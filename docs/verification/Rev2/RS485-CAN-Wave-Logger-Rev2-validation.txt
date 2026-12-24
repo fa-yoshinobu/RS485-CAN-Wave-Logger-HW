@@ -1,0 +1,12 @@
+RS485-CAN-Wave-Logger-Rev2
+KiCad 10.0.8
+RS485-CAN-Wave-Logger.kicad_pcb SHA256 5991b6ec588152de12f1c77bfa87e264502c305a41ceaa7cc860072237afa7a4
+RS485-CAN-Wave-Logger.kicad_sch SHA256 cacd48b6e3c51733964f5349c290aca4a77365d6318917ffb72deb608614745c
+RS485-CAN-Wave-Logger.kicad_pro SHA256 efd96b7cac17dc93b14debb3e09bcb0ce844a85a33713defc2c5082579676bc1
+ERC: 0 errors. DRC: 0 violations, 0 unconnected items, 0 schematic parity differences.
+PCBA: 23 BOM lines, 74 bottom placements; CPL positions match the board.
+B.Paste: 166 openings, all on factory-assembled pads.
+Archive: 11 files: RS485-CAN-Wave-Logger-B_Cu.gbl, RS485-CAN-Wave-Logger-B_Mask.gbs, RS485-CAN-Wave-Logger-B_Paste.gbp, RS485-CAN-Wave-Logger-B_Silkscreen.gbo, RS485-CAN-Wave-Logger-Edge_Cuts.gm1, RS485-CAN-Wave-Logger-F_Cu.gtl, RS485-CAN-Wave-Logger-F_Mask.gts, RS485-CAN-Wave-Logger-F_Silkscreen.gto, RS485-CAN-Wave-Logger-job.gbrjob, RS485-CAN-Wave-Logger-NPTH.drl, RS485-CAN-Wave-Logger-PTH.drl
+RS485-CAN-Wave-Logger-Rev2-Gerber.zip SHA256 ebd782b332fd871acf852694db175bf9858524e5d1b3e06a2329e0d380982420
+RS485-CAN-Wave-Logger-Rev2-PCBA-BOM.csv SHA256 83a1ac5e164f6c4a6c097eb5c54dec8f4a3f0f0d5778dc0f2af77704a4d0c3d2
+RS485-CAN-Wave-Logger-Rev2-PCBA-CPL.csv SHA256 c161426ab999383510f394380063c945c52ba8c45207da9f96222fa8ee991c15
